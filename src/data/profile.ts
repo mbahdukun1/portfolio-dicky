@@ -16,6 +16,7 @@ export const profile: Profile = {
   avatar: '/portrait.jpg',
   avatarAlt: 'Portrait of Dicky Maulana',
   resume: '/Dicky-Maulana-CV.pdf',
+  whatsapp: '6289510000386',
   socials: [
     {
       label: 'Email',

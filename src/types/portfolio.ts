@@ -50,6 +50,7 @@ export interface Profile {
   avatar: string;
   avatarAlt: string;
   resume: string;
+  whatsapp?: string;
   socials: SocialLink[];
 }
 
@@ -169,6 +170,7 @@ export interface Service {
   summary: string;
   includes: string[];
   timeline: string;
+  startingPrice: number;
   stack: string[];
   proof?: { label: string; to: string };
 }

@@ -14,6 +14,7 @@ export const services: Service[] = [
       'Deployment to your server or a managed cloud',
     ],
     timeline: 'Typically 4–10 weeks',
+    startingPrice: 15_000_000,
     stack: ['React', 'NestJS', 'PostgreSQL'],
     proof: { label: 'See the WMS case study', to: '/projects/wms' },
   },
@@ -30,6 +31,7 @@ export const services: Service[] = [
       'Play Store and App Store release',
     ],
     timeline: 'Typically 4–8 weeks',
+    startingPrice: 15_000_000,
     stack: ['Flutter', 'React Native', 'Node.js'],
     proof: { label: 'See the WMS Mobile case study', to: '/projects/wms-mobile' },
   },
@@ -46,6 +48,7 @@ export const services: Service[] = [
       'Monitoring and logs you can read without me',
     ],
     timeline: 'Typically 2–6 weeks',
+    startingPrice: 10_000_000,
     stack: ['NestJS', 'Redis', 'BullMQ'],
     proof: { label: 'See the SAP to DJP case study', to: '/projects/sap-djp' },
   },
@@ -62,6 +65,7 @@ export const services: Service[] = [
       'Domain, hosting, and SSL handled for you',
     ],
     timeline: 'Typically 1–3 weeks',
+    startingPrice: 3_000_000,
     stack: ['React', 'TypeScript', 'Supabase'],
     proof: { label: 'See the Juli Cake case study', to: '/projects/juli-cake' },
   },
@@ -91,6 +95,11 @@ export const processSteps: ProcessStep[] = [
 ];
 
 export const faqs: Faq[] = [
+  {
+    question: 'How is the final price decided?',
+    answer:
+      'The starting prices cover a small, well-defined version of each service. After the discovery call you get a fixed quote based on the actual scope, and it does not change unless the scope does.',
+  },
   {
     question: 'How does payment work?',
     answer:
