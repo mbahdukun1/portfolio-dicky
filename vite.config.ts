@@ -43,6 +43,12 @@ function routesOf(studies: CaseStudy[]): RouteMeta[] {
       description:
         'From automation bots to the architecture behind a microservices platform: the roles, the systems, and what each chapter taught.',
     },
+    {
+      path: '/services',
+      title: 'Freelance services — Dicky Maulana',
+      description:
+        'Freelance full-stack work: business systems, mobile apps, ERP and API integrations, and websites for small businesses — fixed quotes, milestone delivery, and code you own.',
+    },
     ...studies.map((study) => {
       const card = `/og/${study.slug}.jpg`;
       const cover = study.gallery.find((shot) => shot.shape === 'wide') ?? study.gallery[0];

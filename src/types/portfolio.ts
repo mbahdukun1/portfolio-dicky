@@ -161,3 +161,24 @@ export interface Stat {
   label: string;
   detail: string;
 }
+
+export interface Service {
+  id: string;
+  icon: IconName;
+  title: string;
+  summary: string;
+  includes: string[];
+  timeline: string;
+  stack: string[];
+  proof?: { label: string; to: string };
+}
+
+export interface ProcessStep {
+  title: string;
+  description: string;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+}

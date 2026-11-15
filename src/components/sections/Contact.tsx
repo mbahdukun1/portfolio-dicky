@@ -18,7 +18,7 @@ export function Contact() {
       eyebrow="Contact"
       title="Let's talk about what you are building"
       pattern="glow"
-      description="Open to full-stack roles, system architecture work, and collaborations. The fastest way to reach me is email — I read everything."
+      description="Open to full-stack roles, system architecture work, and freelance projects. The fastest way to reach me is email — I read everything."
       tone="sunken"
     >
       <div className={styles.layout}>
@@ -54,6 +54,10 @@ export function Contact() {
               ariaLabel="Copy email address"
             >
               {copied ? 'Copied' : 'Copy address'}
+            </Button>
+
+            <Button to="/services" variant="secondary">
+              Freelance services
             </Button>
 
             <Button

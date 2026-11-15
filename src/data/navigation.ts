@@ -34,10 +34,16 @@ export const pageLinks: PageLink[] = [
     label: 'The journey',
     description: 'Every role in order, written out long-form',
   },
+  {
+    to: '/services',
+    label: 'Hire me',
+    description: 'Freelance services, process, and how to start',
+  },
 ];
 
 /** Which home section a standalone page belongs to, for nav highlighting. */
 export const PAGE_FOR_SECTION: Record<string, SectionId> = {
   '/projects': 'work',
   '/experience': 'experience',
+  '/services': 'contact',
 };

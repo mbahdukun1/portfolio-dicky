@@ -15,17 +15,20 @@ import styles from './App.module.css';
 const loadCaseStudyPage = () => import('@/pages/CaseStudyPage');
 const loadExperiencePage = () => import('@/pages/ExperiencePage');
 const loadProjectsPage = () => import('@/pages/ProjectsPage');
+const loadServicesPage = () => import('@/pages/ServicesPage');
 const loadNotFoundPage = () => import('@/pages/NotFoundPage');
 
 const CaseStudyRoute = lazy(() => loadCaseStudyPage().then((module) => ({ default: module.CaseStudyRoute })));
 const ExperiencePage = lazy(() => loadExperiencePage().then((module) => ({ default: module.ExperiencePage })));
 const ProjectsPage = lazy(() => loadProjectsPage().then((module) => ({ default: module.ProjectsPage })));
+const ServicesPage = lazy(() => loadServicesPage().then((module) => ({ default: module.ServicesPage })));
 const NotFoundPage = lazy(() => loadNotFoundPage().then((module) => ({ default: module.NotFoundPage })));
 
 function preloadPages() {
   void loadProjectsPage();
   void loadCaseStudyPage();
   void loadExperiencePage();
+  void loadServicesPage();
 }
 
 const HOME_TITLE = 'Dicky Maulana — Software Engineer & Full Stack Developer';
@@ -33,6 +36,7 @@ const HOME_TITLE = 'Dicky Maulana — Software Engineer & Full Stack Developer';
 const PAGE_TITLES: Record<string, string> = {
   '/projects': 'Projects — Dicky Maulana',
   '/experience': 'The journey — Dicky Maulana',
+  '/services': 'Freelance services — Dicky Maulana',
 };
 
 function caseStudyFor(path: string) {
@@ -44,6 +48,7 @@ function renderPage(path: string): ReactNode {
   if (path === '/') return <HomePage />;
   if (path === '/projects') return <ProjectsPage />;
   if (path === '/experience') return <ExperiencePage />;
+  if (path === '/services') return <ServicesPage />;
 
   const study = caseStudyFor(path);
   if (study) return <CaseStudyRoute key={study.slug} slug={study.slug} />;
