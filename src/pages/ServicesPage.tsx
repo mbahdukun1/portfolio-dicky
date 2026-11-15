@@ -136,7 +136,10 @@ export function ServicesPage() {
                   data-reveal=""
                   style={revealDelay(index * 70)}
                 >
-                  <span className={styles.stepNumber}>{String(index + 1).padStart(2, '0')}</span>
+                  <span className={styles.marker} aria-hidden="true">
+                    <span className={styles.dot} />
+                    <span className={styles.connector} />
+                  </span>
                   <h3 className={styles.stepTitle}>{step.title}</h3>
                   <p className={styles.stepText}>{step.description}</p>
                 </li>

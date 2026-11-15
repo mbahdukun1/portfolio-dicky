@@ -173,33 +173,101 @@
 
 .process {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  background-image: var(--plane);
+  box-shadow: inset 0 1px 0 var(--sheen);
+  overflow: hidden;
 }
 
 .step {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
 }
 
-.stepNumber {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  color: var(--accent);
+.step + .step {
+  border-left: 1px solid var(--border);
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: calc(var(--space-6) * -1);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-muted);
+}
+
+.connector {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+.step:last-child .connector {
+  visibility: hidden;
 }
 
 .stepTitle {
-  margin-top: var(--space-3);
+  margin-top: var(--space-5);
   font-size: var(--text-lg);
+  line-height: var(--leading-snug);
   letter-spacing: -0.01em;
 }
 
 .stepText {
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
   color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step:nth-child(odd) {
+    border-left: none;
+  }
+
+  .step:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .step:nth-child(even) .connector {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 560px) {
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step + .step {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .step .connector {
+    visibility: hidden;
+  }
+
+  .step {
+    padding: var(--space-5);
+  }
 }
 
 .faqs {
