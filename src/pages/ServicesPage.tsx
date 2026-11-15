@@ -8,6 +8,7 @@ import { Link } from '@/components/ui/Link';
 import { profile } from '@/data/profile';
 import { faqs, processSteps, services } from '@/data/services';
 import { revealDelay } from '@/lib/style';
+import { whatsappHref } from '@/lib/whatsapp';
 import type { Service } from '@/types/portfolio';
 
 import styles from './ServicesPage.module.css';
@@ -24,11 +25,7 @@ const INQUIRY_BODY = [
 
 const inquiryHref = `mailto:${profile.email}?subject=${encodeURIComponent(INQUIRY_SUBJECT)}&body=${encodeURIComponent(INQUIRY_BODY)}`;
 
-const WHATSAPP_MESSAGE = 'Hi Dicky, I saw your portfolio and would like to discuss a project.';
-
-const whatsappHref = profile.whatsapp
-  ? `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
-  : undefined;
+const whatsappLink = whatsappHref();
 
 const rupiah = new Intl.NumberFormat('id-ID', {
   style: 'currency',
@@ -95,12 +92,12 @@ export function ServicesPage() {
           <Button href={inquiryHref} trailing={<Icon name="arrow-up-right" size={16} />}>
             Start a project
           </Button>
-          {whatsappHref ? (
-            <Button href={whatsappHref} external variant="secondary">
+          {whatsappLink ? (
+            <Button href={whatsappLink} external variant="secondary">
               Chat on WhatsApp
             </Button>
           ) : null}
-          <Button to="/projects" variant={whatsappHref ? 'ghost' : 'secondary'}>
+          <Button to="/projects" variant={whatsappLink ? 'ghost' : 'secondary'}>
             See past work
           </Button>
         </div>
@@ -175,7 +172,7 @@ export function ServicesPage() {
               <p className={styles.ctaText}>
                 A few sentences is enough: the problem, who uses it, and when you need it. I will
                 reply with questions or a rough estimate within a day.
-                {whatsappHref ? ' Prefer chatting? WhatsApp works too.' : null}
+                {whatsappLink ? ' Prefer chatting? WhatsApp works too.' : null}
               </p>
             </div>
 
@@ -183,8 +180,8 @@ export function ServicesPage() {
               <Button href={inquiryHref} trailing={<Icon name="arrow-up-right" size={16} />}>
                 Email a project brief
               </Button>
-              {whatsappHref ? (
-                <Button href={whatsappHref} external variant="secondary">
+              {whatsappLink ? (
+                <Button href={whatsappLink} external variant="secondary">
                   Chat on WhatsApp
                 </Button>
               ) : null}

@@ -5,12 +5,14 @@ import { profile } from '@/data/profile';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import { useZoneClock } from '@/hooks/useZoneClock';
 import { revealDelay } from '@/lib/style';
+import { whatsappHref } from '@/lib/whatsapp';
 
 import styles from './Contact.module.css';
 
 export function Contact() {
   const { copied, copy } = useCopyToClipboard();
   const clock = useZoneClock('Asia/Jakarta');
+  const whatsapp = whatsappHref();
 
   return (
     <Section
@@ -47,6 +49,12 @@ export function Contact() {
             >
               Send an email
             </Button>
+
+            {whatsapp ? (
+              <Button href={whatsapp} external variant="secondary">
+                Chat on WhatsApp
+              </Button>
+            ) : null}
 
             <Button
               variant="secondary"
