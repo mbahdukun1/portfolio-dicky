@@ -1,5 +1,6 @@
 .header {
   position: sticky;
+  view-transition-name: site-header;
   top: 0;
   z-index: var(--z-header);
   background-color: rgba(18, 18, 19, 0.94);
@@ -73,12 +74,51 @@
   .menuButton {
     display: grid;
   }
-  .mobileMenu:not([hidden]) {
-    display: block;
+  .mobileMenu {
+    position: absolute;
+    inset: 100% 0 auto;
     height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     padding-block: var(--space-4) var(--space-7);
     background-color: #121213;
+    clip-path: inset(0 0 100%);
+    transition:
+      clip-path 0.36s cubic-bezier(0.5, 0, 0.75, 0),
+      display 0.36s allow-discrete;
+  }
+  .mobileMenu li {
+    opacity: 0;
+    translate: 0 -14px;
+    transition:
+      opacity 0.2s,
+      translate 0.3s;
+  }
+  .mobileMenu:not([hidden]) {
+    display: block;
+    clip-path: inset(0);
+    transition-duration: 0.55s;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .mobileMenu:not([hidden]) li {
+    opacity: 1;
+    translate: 0;
+    transition-duration: 0.5s;
+    transition-delay: calc(0.08s + sibling-index() * 0.035s);
+  }
+  @starting-style {
+    .mobileMenu:not([hidden]) {
+      clip-path: inset(0 0 100%);
+    }
+    .mobileMenu:not([hidden]) li {
+      opacity: 0;
+      translate: 0 -14px;
+    }
+  }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .mobileMenu,
+  .mobileMenu li {
+    transition: none !important;
   }
 }
 .mobileLink {

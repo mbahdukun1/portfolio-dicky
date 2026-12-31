@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/cn';
+import { prefersReducedMotion } from '@/lib/motion';
 import type { Shot } from '@/types/portfolio';
 
 import styles from './Lightbox.module.css';
@@ -16,6 +17,7 @@ interface LightboxProps {
 
 export function Lightbox({ shots, index, onClose, onNavigate }: LightboxProps) {
   const dialog = useRef<HTMLDivElement>(null);
+  const [closing, setClosing] = useState(false);
   const shot = shots[index];
   const total = shots.length;
 
@@ -24,9 +26,14 @@ export function Lightbox({ shots, index, onClose, onNavigate }: LightboxProps) {
     [index, onNavigate, total],
   );
 
+  const close = useCallback(() => {
+    if (prefersReducedMotion()) onClose();
+    else setClosing(true);
+  }, [onClose]);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') close();
       else if (event.key === 'ArrowRight') step(1);
       else if (event.key === 'ArrowLeft') step(-1);
       else return;
@@ -36,7 +43,7 @@ export function Lightbox({ shots, index, onClose, onNavigate }: LightboxProps) {
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onClose, step]);
+  }, [close, step]);
 
   useEffect(() => {
     const { body, documentElement } = document;
@@ -59,14 +66,17 @@ export function Lightbox({ shots, index, onClose, onNavigate }: LightboxProps) {
 
   return createPortal(
     <div
-      className={styles.overlay}
+      className={cn(styles.overlay, closing && styles.closing)}
       role="dialog"
       aria-modal="true"
       aria-label={`${shot.title} — screenshot ${index + 1} of ${total}`}
       tabIndex={-1}
       ref={dialog}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) close();
+      }}
+      onAnimationEnd={(event) => {
+        if (closing && event.target === event.currentTarget) onClose();
       }}
     >
       <header className={styles.bar}>
@@ -74,7 +84,7 @@ export function Lightbox({ shots, index, onClose, onNavigate }: LightboxProps) {
           {index + 1} / {total}
         </p>
 
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
+        <button type="button" className={styles.close} onClick={close} aria-label="Close">
           <Icon name="close" size={18} />
         </button>
       </header>

@@ -67,7 +67,7 @@ export function StackJourney() {
     <Story id="stack">
       <StoryHead title={['Follow one request', 'down the stack.']} />
 
-      <div className={styles.layout}>
+      <div className={styles.layout} data-exit="stage">
         <svg
           ref={drawing}
           className={styles.drawing}

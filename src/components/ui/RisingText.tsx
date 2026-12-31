@@ -8,9 +8,10 @@ interface RisingTextProps {
   as?: 'h1' | 'h2';
   text: string | string[];
   className?: string;
+  id?: string;
 }
 
-export function RisingText({ as: Heading = 'h2', text, className }: RisingTextProps) {
+export function RisingText({ as: Heading = 'h2', text, className, id }: RisingTextProps) {
   const lines = Array.isArray(text) ? text : [text];
   const words = lines.flatMap((line, lineIndex) =>
     line.split(' ').map((word, wordIndex) => ({
@@ -20,7 +21,7 @@ export function RisingText({ as: Heading = 'h2', text, className }: RisingTextPr
   );
 
   return (
-    <Heading className={className} data-reveal="words">
+    <Heading id={id} className={className} data-reveal="words">
       {words.map(({ word, startsLine }, index) => (
         <Fragment key={`${index}-${word}`}>
           {startsLine ? <br /> : null}

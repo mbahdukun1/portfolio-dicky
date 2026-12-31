@@ -623,9 +623,9 @@ const visibleWork = workItems.filter(
 export const publishedWork: WorkItem[] =
   comingSoonSettings.placement === 'end'
     ? [
-        ...visibleWork.filter((item) => !item.comingSoon),
-        ...visibleWork.filter((item) => item.comingSoon),
-      ]
+      ...visibleWork.filter((item) => !item.comingSoon),
+      ...visibleWork.filter((item) => item.comingSoon),
+    ]
     : visibleWork;
 
 const PROJECT_ORDER = [

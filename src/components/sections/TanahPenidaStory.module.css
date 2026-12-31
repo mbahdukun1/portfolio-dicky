@@ -11,6 +11,24 @@
   padding-top: var(--header-height);
   overflow: hidden;
 }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grow {
+      view-timeline: --grow block;
+    }
+    .frame > * {
+      animation: sink-behind linear forwards;
+      animation-timeline: --grow;
+      animation-range: exit calc(100% - 100vh) exit 100%;
+    }
+  }
+}
+@keyframes sink-behind {
+  to {
+    opacity: 0.35;
+    translate: 0 38%;
+  }
+}
 .site {
   display: block;
   width: calc(58% + 42% * var(--grown, 0));

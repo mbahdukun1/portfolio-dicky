@@ -56,24 +56,26 @@ export function Hero() {
       </div>
 
       <div ref={stage} className={styles.stage}>
-        <div className={styles.glow} aria-hidden="true">
-          {heroScreens.map((item, index) => (
-            <img
-              key={item.src}
-              className={cn(index === screen && styles.lit)}
-              src={item.src}
-              alt=""
-              decoding="async"
-            />
-          ))}
-        </div>
-        <Laptop ratio={1.7}>
-          <ScreenStack active={screen}>
-            {heroScreens.map((item) => (
-              <img key={item.src} src={item.src} alt={item.alt} />
+        <div data-exit="stage">
+          <div className={styles.glow} aria-hidden="true">
+            {heroScreens.map((item, index) => (
+              <img
+                key={item.src}
+                className={cn(index === screen && styles.lit)}
+                src={item.src}
+                alt=""
+                decoding="async"
+              />
             ))}
-          </ScreenStack>
-        </Laptop>
+          </div>
+          <Laptop ratio={1.7}>
+            <ScreenStack active={screen}>
+              {heroScreens.map((item) => (
+                <img key={item.src} src={item.src} alt={item.alt} />
+              ))}
+            </ScreenStack>
+          </Laptop>
+        </div>
       </div>
     </section>
   );

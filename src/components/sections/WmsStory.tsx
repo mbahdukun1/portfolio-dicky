@@ -25,7 +25,7 @@ export function WmsStory() {
       <WmsDashboard />
       <WmsSteps />
 
-      <div className={styles.sync} data-reveal="">
+      <div className={styles.sync} data-reveal="" data-exit="stage">
         <div>
           <h3>Run the sync again. Nothing duplicates.</h3>
           <p>

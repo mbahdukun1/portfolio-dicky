@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { ProjectCard } from '@/components/sections/ProjectCard';
 import { Story, StoryHead } from '@/components/sections/Story';
 import { Button } from '@/components/ui/Button';
 import { PillGroup } from '@/components/ui/PillGroup';
 import { orderedWork } from '@/data/work';
+import { swapCards } from '@/lib/transitions';
 import type { ProjectKind } from '@/types/portfolio';
 
 import styles from './ProjectGrid.module.css';
@@ -21,6 +22,7 @@ const FILTERS: { value: ProjectKind | 'all'; label: string }[] = [
 ];
 
 export function ProjectGrid() {
+  const grid = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<ProjectKind | 'all'>('all');
   const [expanded, setExpanded] = useState(false);
 
@@ -37,10 +39,10 @@ export function ProjectGrid() {
         className={styles.filters}
         options={FILTERS}
         value={filter}
-        onChange={setFilter}
+        onChange={(value) => swapCards(grid.current, () => setFilter(value))}
       />
 
-      <div key={filter} className={styles.grid}>
+      <div ref={grid} className={styles.grid}>
         {shown.map((item, index) => (
           <ProjectCard key={item.id} item={item} delay={(index % 3) * 90} />
         ))}

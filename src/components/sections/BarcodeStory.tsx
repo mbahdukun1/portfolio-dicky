@@ -11,7 +11,7 @@ import styles from './BarcodeStory.module.css';
 export function BarcodeStory() {
   return (
     <Story className={styles.ruby}>
-      <div className={styles.press}>
+      <div className={styles.press} data-exit="stage">
         <StoryHead
           eyebrow="Ruby Barcode System"
           title="Thirty thousand items. Only the labels you need."

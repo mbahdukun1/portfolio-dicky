@@ -18,7 +18,7 @@ export function ProjectCard({ item, delay = 0 }: ProjectCardProps) {
   const media = useRef<HTMLDivElement>(null);
 
   return (
-    <article className={styles.card} data-reveal="" style={revealDelay(delay)}>
+    <article className={styles.card} data-card={item.id} data-reveal="" style={revealDelay(delay)}>
       <Link
         to={`/projects/${item.id}`}
         onClick={() => {

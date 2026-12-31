@@ -121,6 +121,7 @@ export function MobileStory() {
         className={cn(styles.rail, !online && styles.offline)}
         data-testid="mobile-rail"
         data-reveal=""
+        data-exit="stage"
         onPointerDown={() => setAutoplay(false)}
       >
         <AppScreen title="Goods Receive" isRoot>
@@ -227,7 +228,7 @@ export function MobileStory() {
         </AppScreen>
       </div>
 
-      <div className={styles.panel} data-reveal="">
+      <div className={styles.panel} data-reveal="" data-exit="stage">
         <div>
           <h3>Try it offline.</h3>
           <p>

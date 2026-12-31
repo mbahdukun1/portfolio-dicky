@@ -12,6 +12,21 @@
 [data-visible] .word > span {
   transform: none;
 }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-visible] .word > span {
+      animation: leave-word cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+      animation-timeline: view(block var(--header-height) 0px);
+      animation-range: exit calc(100% - 0.8em - 80px + var(--word) * 6px)
+        exit calc(100% - 0.8em - 10px + var(--word) * 6px);
+    }
+  }
+}
+@keyframes leave-word {
+  to {
+    translate: 0 -135%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .word > span {
     transform: none;

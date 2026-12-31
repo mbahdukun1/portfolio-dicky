@@ -39,7 +39,7 @@ export function StepSequence({
   );
 
   return (
-    <div ref={root} className={cn(styles.sequence, styles[layout], className)}>
+    <div ref={root} className={cn(styles.sequence, styles[layout], className)} data-exit="stage">
       <ol>
         {steps.map((step, index) => (
           <li

@@ -298,7 +298,7 @@ export function WmsDashboard() {
         </div>
       </div>
 
-      <div className={styles.bleed} data-reveal="">
+      <div className={styles.bleed} data-reveal="" data-exit="stage">
         <div
           ref={board}
           className={cn(styles.board, view.part && styles.focused)}

@@ -125,7 +125,11 @@ function ProjectDetail({ item }: { item: WorkItem }) {
             ) : null}
           </header>
 
-          <div className={styles.media} style={{ viewTransitionName: SCENE_TRANSITION }}>
+          <div
+            className={styles.media}
+            style={{ viewTransitionName: SCENE_TRANSITION }}
+            data-exit="stage"
+          >
             <ProjectScene id={item.id} whole className={styles.scene} />
           </div>
 
@@ -152,12 +156,13 @@ function ProjectDetail({ item }: { item: WorkItem }) {
 
           {study ? (
             <section className={styles.block} aria-labelledby="flow-heading">
-              <h2 id="flow-heading">How it works</h2>
+              <RisingText id="flow-heading" text="How it works" />
               <ol
                 className={styles.flow}
                 tabIndex={0}
                 aria-labelledby="flow-heading"
                 data-reveal="stagger"
+                data-exit="stage"
               >
                 {study.flow.map((step, index) => (
                   <li key={step.title}>
@@ -185,7 +190,7 @@ function ProjectDetail({ item }: { item: WorkItem }) {
 
           {integration ? (
             <section className={styles.block} aria-labelledby="systems-heading">
-              <h2 id="systems-heading">Where the data moves</h2>
+              <RisingText id="systems-heading" text="Where the data moves" />
               <p className={styles.blockLede}>
                 Every system this app has to agree with, and which way the data flows.
               </p>
@@ -195,14 +200,14 @@ function ProjectDetail({ item }: { item: WorkItem }) {
 
           <PhoneShowcase shots={phoneShots} onOpen={open} className={styles.block}>
             <div className={styles.phoneHead}>
-              <h2>Turn the phone over</h2>
+              <RisingText text="Turn the phone over" />
               <p className={styles.blockLede}>Drag it to spin, or step through the screens.</p>
             </div>
           </PhoneShowcase>
 
           {item.contributions.length > 0 ? (
             <section className={styles.block}>
-              <h2>What I did</h2>
+              <RisingText text="What I did" />
               <ul className={styles.list} data-reveal="stagger">
                 {item.contributions.map((contribution) => (
                   <li key={contribution}>{contribution}</li>
@@ -213,7 +218,7 @@ function ProjectDetail({ item }: { item: WorkItem }) {
 
           {study?.outcomes && study.outcomes.length > 0 ? (
             <section className={styles.block}>
-              <h2>What changed</h2>
+              <RisingText text="What changed" />
               <ul className={styles.list} data-reveal="stagger">
                 {study.outcomes.map((outcome) => (
                   <li key={outcome}>{outcome}</li>
@@ -233,7 +238,7 @@ function ProjectDetail({ item }: { item: WorkItem }) {
 
           {gallery.length > 0 ? (
             <section className={styles.block} aria-labelledby="gallery-heading">
-              <h2 id="gallery-heading">Every screen</h2>
+              <RisingText id="gallery-heading" text="Every screen" />
               <div className={cn(styles.gallery, isWideSet && styles.wideGallery)}>
                 {gallery.map((shot, index) => (
                   <div

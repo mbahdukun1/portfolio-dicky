@@ -34,7 +34,7 @@ export function PhoneShowcase({ shots, onOpen, className, children }: PhoneShowc
     <section className={className}>
       {children}
 
-      <div className={styles.showcase}>
+      <div className={styles.showcase} data-exit="stage">
         <div className={styles.stage} ref={stageRef}>
           {near ? (
             <Suspense fallback={null}>

@@ -134,6 +134,7 @@ export function SelectedWork() {
       <div
         ref={track}
         className={styles.track}
+        data-exit="stage"
         tabIndex={0}
         role="region"
         aria-label="Selected projects"

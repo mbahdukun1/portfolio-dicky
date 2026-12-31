@@ -40,7 +40,7 @@ export function Services() {
     <Story id="services" className={styles.section}>
       <StoryHead title="Work with me." />
 
-      <div ref={viewer} className={cn(styles.viewer, visible && styles.running)}>
+      <div ref={viewer} className={cn(styles.viewer, visible && styles.running)} data-exit="stage">
         <div className={styles.options}>
           {services.map((service, index) => {
             const isOpen = index === active;

@@ -47,7 +47,7 @@ export function JuliCakeStory() {
         lead="Every cake needs its own notice. The cart works out the earliest day the kitchen can make the whole order, then writes the message."
       />
 
-      <div className={styles.shop} data-reveal="">
+      <div className={styles.shop} data-reveal="" data-exit="stage">
         <div className={styles.cakes}>
           {cakes.map((cake, index) => {
             const inCart = selected.includes(index);

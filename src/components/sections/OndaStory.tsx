@@ -24,7 +24,7 @@ export function OndaStory() {
         )}
       </StepSequence>
 
-      <div data-reveal="">
+      <div data-reveal="" data-exit="stage">
         <ProjectScene id="onda-gt" className={styles.belt} />
       </div>
 

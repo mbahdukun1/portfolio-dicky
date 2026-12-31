@@ -43,6 +43,11 @@
   position: relative;
   align-self: stretch;
   overflow: hidden;
+  opacity: 0.45;
+  transform: scale(0.94);
+  transition:
+    opacity 0.6s,
+    transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .scene {
   position: absolute;
@@ -77,11 +82,13 @@
 .copy > :last-child {
   transition-delay: 0.08s;
 }
+.current .media,
 .current .copy > * {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  .media,
   .copy > * {
     opacity: 1;
     transform: none;

@@ -105,7 +105,7 @@ export function TennisCamStory() {
         lead="The phone watches for a burst of movement and always holds the last few frames. When the swing comes, it keeps the half second before and the half second after."
       />
 
-      <div className={styles.camera} data-reveal="">
+      <div className={styles.camera} data-reveal="" data-exit="stage">
         <div ref={reel} className={cn(styles.reel, isKept && styles.frozen)} aria-hidden="true">
           {camera.frames.map((frame, index) => (
             <div

@@ -1,6 +1,9 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 
-import type { IntegrationDirection, IntegrationMap as IntegrationMapData } from '@/data/integrations';
+import type {
+  IntegrationDirection,
+  IntegrationMap as IntegrationMapData,
+} from '@/data/integrations';
 import { useNearViewport } from '@/hooks/useNearViewport';
 import { cn } from '@/lib/cn';
 import { canRenderScene } from '@/lib/webgl';
@@ -30,7 +33,7 @@ export function IntegrationMap({ map, compact = false, className }: IntegrationM
   const [focus, setFocus] = useState<string | null>(null);
 
   return (
-    <div className={cn(styles.map, compact && styles.compact, className)}>
+    <div className={cn(styles.map, compact && styles.compact, className)} data-exit="stage">
       {sceneSupported ? (
         <div className={styles.stage} ref={stageRef} aria-hidden="true">
           {near ? (

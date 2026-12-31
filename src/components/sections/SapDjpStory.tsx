@@ -13,7 +13,7 @@ export function SapDjpStory() {
         lead="Invoices leave SAP Business One, reach Coretax through Pajak Express, and return with an official number, a status, and a PDF on the same record."
       />
 
-      <div data-reveal="">
+      <div data-reveal="" data-exit="stage">
         <ProjectScene id="sap-djp" whole className={styles.stage} />
       </div>
 

@@ -66,7 +66,7 @@ export function StockSyncStory() {
         lead="Shop tills keep selling while offline and send everything later. The service refuses a sale that would go below zero, and counts a repeated one once."
       />
 
-      <div className={styles.panel} data-reveal="">
+      <div className={styles.panel} data-reveal="" data-exit="stage">
         <div>
           <p className={styles.stock}>
             <span data-testid="stock">{till.stock}</span>
