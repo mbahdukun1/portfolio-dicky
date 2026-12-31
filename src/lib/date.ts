@@ -30,8 +30,7 @@ export function formatPeriod(start: string, end: string | null): string {
 export function monthsBetween(start: string, end: string | null): number {
   const from = parseMonth(start);
   const to = end ? parseMonth(end) : new Date();
-  const months =
-    (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+  const months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
   return Math.max(months, 1);
 }
 
@@ -48,4 +47,8 @@ export function formatDuration(months: number): string {
 
 export function yearsSince(start: string): number {
   return Math.floor(monthsBetween(start, null) / 12);
+}
+
+export function formatYears(period: string): string {
+  return period.replace(' — ', ' to ');
 }

@@ -1,0 +1,134 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 60px);
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 70px);
+}
+.layout > * {
+  min-width: 0;
+}
+.drawing {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.layer {
+  transform: translateY(calc(var(--layer) * var(--gap, 104) * 1px));
+}
+.side {
+  fill: #0c0c0d;
+  stroke: #48484b;
+  transition: fill 0.45s;
+}
+.face {
+  fill: #1c1c1c;
+  stroke: #5a5a5e;
+  transition: fill 0.45s;
+}
+.art {
+  fill: none;
+  stroke: #63635f;
+  stroke-width: 1.6;
+}
+.lead {
+  stroke: #48484b;
+}
+.layer text {
+  font-size: 17px;
+  font-weight: 600;
+  fill: #8a8a87;
+  transition: fill 0.4s;
+}
+.layer .detail {
+  font-size: 13px;
+  font-weight: 400;
+}
+.lit .side {
+  fill: #a1a1a6;
+}
+.lit .face {
+  fill: #f4f4f2;
+}
+.lit text {
+  fill: #fff;
+}
+.packet {
+  fill: #8fb0ff;
+  transform: translateY(calc(var(--layer) * var(--gap, 104) * 1px));
+}
+.moving {
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.trigger {
+  margin: 30px 0 8px;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 560;
+  font-stretch: 105%;
+  letter-spacing: -0.026em;
+  line-height: 1.18;
+}
+.verb {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+.hops {
+  margin-top: 20px;
+}
+.hops li {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  opacity: 0.4;
+  transition: opacity 0.4s;
+}
+.hops .current {
+  opacity: 1;
+}
+.hops span {
+  margin-left: 8px;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+.hops p {
+  color: var(--text-secondary);
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: clamp(50px, 7vw, 90px);
+  padding-top: 34px;
+  border-top: 1px solid var(--border);
+}
+.tools h3 {
+  font-size: 1.3125rem;
+}
+.tools p {
+  margin-top: 10px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawing {
+    max-width: 420px;
+    margin: auto;
+  }
+  .layer text {
+    font-size: 27px;
+  }
+  .layer .detail {
+    display: none;
+  }
+  .tools {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .tools {
+    grid-template-columns: 1fr;
+  }
+}

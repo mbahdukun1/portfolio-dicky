@@ -1,0 +1,20 @@
+.word {
+  display: inline-block;
+  clip-path: inset(-0.12em -0.2em -0.24em);
+}
+.word > span {
+  display: inline-block;
+  transform: translateY(135%) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--word) * 55ms);
+}
+[data-visible] .word > span {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .word > span {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,43 @@
+.ruby {
+  --step-idle: #dd98a0;
+  --step-done: #e6aab1;
+  --step-hover: #f3cdd1;
+  --step-detail: #f6d5d9;
+  background-color: #96202f;
+}
+.press {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+.printer {
+  aspect-ratio: 1;
+}
+.count {
+  margin-top: 46px;
+  font-size: clamp(4rem, 8.6vw, 7.2rem);
+  font-weight: 560;
+  font-stretch: 110%;
+  letter-spacing: -0.042em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.count small {
+  display: block;
+  margin-top: 10px;
+  font-size: 1.1875rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: -0.011em;
+  color: #f1c5ca;
+}
+@media (max-width: 860px) {
+  .press {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .printer {
+    margin-inline: calc(var(--container-pad) * -1);
+    aspect-ratio: 4/3;
+  }
+}

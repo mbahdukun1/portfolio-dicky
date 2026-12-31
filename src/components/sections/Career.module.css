@@ -1,0 +1,67 @@
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.role {
+  padding: 34px;
+  border-radius: 28px;
+  background-color: var(--surface);
+}
+.role h3 {
+  font-size: 1.5rem;
+  line-height: 1.18;
+}
+.period {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.title {
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+.role ul {
+  margin-top: 26px;
+}
+.role li {
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  line-height: 1.42;
+}
+.rows {
+  margin-top: 20px;
+  padding: 14px 34px;
+  border-radius: 28px;
+  background-color: var(--surface);
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.rows li:first-child {
+  border-top: 0;
+}
+.rows span {
+  color: var(--text-secondary);
+}
+.more {
+  margin-top: 34px;
+}
+@media (max-width: 860px) {
+  .roles {
+    grid-template-columns: 1fr;
+  }
+  .rows {
+    padding: 10px 26px;
+  }
+  .rows li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

@@ -35,7 +35,7 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 
 function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
-    <Card className={styles.service} revealDelay={index * 70}>
+    <Card className={styles.service} delay={index * 70}>
       <div className={styles.serviceHead}>
         <span className={styles.serviceIcon}>
           <Icon name={service.icon} size={20} />
@@ -79,7 +79,6 @@ export function ServicesPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Freelance"
         title="Need a system built? I take on a few projects at a time."
         lede="Web apps, mobile apps, and the integrations between them — built by the same engineer who has shipped warehouse, ERP, and tax systems for companies across Indonesia."
         meta={[
@@ -97,7 +96,7 @@ export function ServicesPage() {
               Chat on WhatsApp
             </Button>
           ) : null}
-          <Button to="/projects" variant={whatsappLink ? 'ghost' : 'secondary'}>
+          <Button to="/projects" variant={whatsappLink ? 'link' : 'secondary'}>
             See past work
           </Button>
         </div>
@@ -106,10 +105,6 @@ export function ServicesPage() {
       <section className={styles.body} aria-label="Freelance services">
         <Container>
           <header className={styles.blockHead} data-reveal="">
-            <p className={styles.eyebrow}>
-              <span className={styles.rule} aria-hidden="true" />
-              What I can build
-            </p>
             <h2 className={styles.blockTitle}>Four kinds of work, one engineer end to end</h2>
           </header>
 
@@ -121,10 +116,6 @@ export function ServicesPage() {
 
           <div className={styles.block}>
             <header className={styles.blockHead} data-reveal="">
-              <p className={styles.eyebrow}>
-                <span className={styles.rule} aria-hidden="true" />
-                How it works
-              </p>
               <h2 className={styles.blockTitle}>No surprises from the first call to launch</h2>
             </header>
 
@@ -149,10 +140,6 @@ export function ServicesPage() {
 
           <div className={styles.block}>
             <header className={styles.blockHead} data-reveal="">
-              <p className={styles.eyebrow}>
-                <span className={styles.rule} aria-hidden="true" />
-                Questions
-              </p>
               <h2 className={styles.blockTitle}>The things clients usually ask first</h2>
             </header>
 
@@ -188,7 +175,7 @@ export function ServicesPage() {
                   Chat on WhatsApp
                 </Button>
               ) : null}
-              <Button to="/#contact" variant="ghost">
+              <Button to="/#contact" variant="link">
                 Other ways to reach me
               </Button>
             </div>

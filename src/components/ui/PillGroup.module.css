@@ -1,0 +1,32 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.group button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: var(--surface-hover);
+  font-size: var(--text-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.group button:hover {
+  background-color: var(--surface-control);
+}
+.group button[aria-pressed='true'] {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+@media (max-width: 860px) {
+  .group {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--container-pad) * -1);
+    padding-inline: var(--container-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .group button {
+    flex: none;
+  }
+}

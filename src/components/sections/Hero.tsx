@@ -1,126 +1,80 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
-import { Container } from '@/components/layout/Container';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
-import { StatValue } from '@/components/ui/StatValue';
-import { experiences } from '@/data/experiences';
-import { profile } from '@/data/profile';
-import { topSkills } from '@/data/skills';
-import { useHeroIntro } from '@/hooks/useHeroIntro';
-import { stats } from '@/lib/stats';
+import { Laptop, Phone } from '@/components/ui/Device';
+import { RisingText } from '@/components/ui/RisingText';
+import { ScreenStack } from '@/components/ui/ScreenStack';
+import { heroPhones, heroScreens } from '@/data/home';
+import { useInterval } from '@/hooks/useInterval';
+import { useScrollFrame } from '@/hooks/useScrollFrame';
+import { useVisible } from '@/hooks/useVisible';
+import { cn } from '@/lib/cn';
+import { clamp } from '@/lib/math';
+import { prefersReducedMotion } from '@/lib/motion';
 import { revealDelay } from '@/lib/style';
 
 import styles from './Hero.module.css';
-import { PortraitArch } from './PortraitArch';
+
+const CLOSED_ANGLE = -34;
 
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const current = experiences[0];
+  const stage = useRef<HTMLDivElement>(null);
+  const [screen, setScreen] = useState(0);
+  const visible = useVisible(stage, 0.1);
 
-  useHeroIntro(heroRef);
+  useScrollFrame(() => {
+    if (prefersReducedMotion()) return;
+    const opened = clamp(window.scrollY / (window.innerHeight * 0.55));
+    stage.current?.style.setProperty('--lid', `${(CLOSED_ANGLE * (1 - opened)).toFixed(2)}deg`);
+  });
+
+  useInterval(
+    () => setScreen((index) => (index + 1) % heroScreens.length),
+    4200,
+    visible && !prefersReducedMotion(),
+  );
 
   return (
-    <section
-      id="home"
-      className={styles.hero}
-      aria-labelledby="hero-heading"
-      ref={heroRef}
-    >
-      <Container className={styles.inner}>
-        <div className={styles.intro}>
-          <Badge tone="accent" className={styles.status} data-hero="status">
-            <span className={styles.pulse} aria-hidden="true" />
-            {current ? `Currently at ${current.company}` : 'Available for work'}
-          </Badge>
+    <section id="home" className={styles.hero}>
+      <RisingText as="h1" text="Any system, built end to end." />
+      <p className={styles.intro} data-reveal="" style={revealDelay(380)}>
+        I&apos;m Dicky Maulana, a full stack developer in Jakarta. <br />
+        Web, mobile, and integrations for any kind of business.
+      </p>
 
-          <h1 className={styles.title} id="hero-heading" data-hero="title">
-            {profile.name}
-          </h1>
+      <div className={styles.actions} data-reveal="" style={revealDelay(480)}>
+        <Button to="/#work">See the work</Button>
+        <Button to="/#contact" variant="link">
+          Get in touch
+        </Button>
+      </div>
 
-          <p className={styles.headline} data-hero="headline">
-            {profile.headline}
-          </p>
-          <p className={styles.tagline} data-hero="tagline">
-            {profile.tagline}
-          </p>
+      <div className={styles.fan}>
+        {heroPhones.map((phone) => (
+          <Phone key={phone.src} src={phone.src} alt={phone.alt} />
+        ))}
+      </div>
 
-          <ul className={styles.meta} data-hero="meta">
-            <li>
-              <Icon name="pin" size={15} />
-              {profile.location}
-            </li>
-            <li>
-              <Icon name="mail" size={15} />
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </li>
-          </ul>
-
-          <div className={styles.actions} data-hero="actions">
-            <Button href="#contact" trailing={<Icon name="arrow-up-right" size={16} />}>
-              Get in touch
-            </Button>
-            <Button
-              href={profile.resume}
-              variant="secondary"
-              external
-              leading={<Icon name="arrow-down" size={16} />}
-            >
-              Download CV
-            </Button>
-
-            <div className={styles.socials}>
-              {profile.socials
-                .filter((social) => social.icon !== 'mail')
-                .map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    className={styles.social}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={social.label}
-                    title={social.label}
-                  >
-                    <Icon name={social.icon} size={18} />
-                  </a>
-                ))}
-            </div>
-          </div>
-
-          <div className={styles.coreSkills} data-hero="core">
-            <span className={styles.coreLabel}>Core</span>
-            {topSkills.map((skill) => (
-              <Badge key={skill}>{skill}</Badge>
-            ))}
-          </div>
-        </div>
-
-        <PortraitArch />
-
-        <dl className={styles.stats}>
-          {stats.map((stat, index) => (
-            <div
-              key={stat.label}
-              className={styles.stat}
-              data-reveal=""
-              style={revealDelay(index * 70)}
-            >
-              <dt className={styles.statLabel}>{stat.label}</dt>
-              <dd className={styles.statValue}>
-                <StatValue value={stat.value} />
-              </dd>
-              <p className={styles.statDetail}>{stat.detail}</p>
-            </div>
+      <div ref={stage} className={styles.stage}>
+        <div className={styles.glow} aria-hidden="true">
+          {heroScreens.map((item, index) => (
+            <img
+              key={item.src}
+              className={cn(index === screen && styles.lit)}
+              src={item.src}
+              alt=""
+              decoding="async"
+            />
           ))}
-        </dl>
-      </Container>
-
-      <a className={styles.scrollHint} href="#about">
-        <Icon name="arrow-down" size={16} />
-        Scroll
-      </a>
+        </div>
+        <Laptop ratio={1.7}>
+          <ScreenStack active={screen}>
+            {heroScreens.map((item) => (
+              <img key={item.src} src={item.src} alt={item.alt} />
+            ))}
+          </ScreenStack>
+        </Laptop>
+      </div>
     </section>
   );
 }

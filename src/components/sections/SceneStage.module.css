@@ -1,0 +1,10 @@
+.stage {
+  height: clamp(300px, 42vw, 540px);
+  margin-block: clamp(44px, 6vw, 80px);
+  border-radius: 28px;
+}
+.belt {
+  height: clamp(240px, 30vw, 380px);
+  margin-top: clamp(50px, 7vw, 90px);
+  border-radius: 28px;
+}

@@ -1,10 +1,11 @@
-import { comingSoonSettings } from '@/data/settings';
+import { comingSoonSettings } from './settings';
 import type { WorkItem } from '@/types/portfolio';
 
 const entries: WorkItem[] = [
   {
     id: 'wms',
-    featured: true,
+    tagline: 'Goods in, goods out, and stock on the shelf for around 40 sites.',
+    kinds: ['web', 'integration'],
     title: 'WMS - Warehouse Management System (Web Based)',
     context: 'Inline Technology · PT Motor Sights International',
     period: '2026',
@@ -39,6 +40,9 @@ const entries: WorkItem[] = [
   },
   {
     id: 'wms-mobile',
+    shortTitle: 'WMS Mobile',
+    tagline: 'Offline-first receiving, transfers, and stock counts.',
+    kinds: ['mobile'],
     title: 'WMS - Mobile Warehouse App',
     context: 'Inline Technology · PT Motor Sights International',
     period: '2026',
@@ -58,6 +62,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'work-order',
+    tagline: 'Nine fixed steps, a running timer, and single sign-on.',
+    kinds: ['mobile'],
     title: 'Work Order - Fleet Maintenance App',
     context: 'Inline Technology',
     period: '2026',
@@ -77,6 +83,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'tanah-penida',
+    tagline: 'Bungalows, tours, boats, tax services, and land listings.',
+    kinds: ['web', 'freelance'],
     title: 'Tanah Penida - Bungalow & Tour Website',
     context: 'Freelance',
     period: '2026',
@@ -95,6 +103,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'ukt-payment',
+    tagline: 'Invoices, signed webhooks, and safe handling of repeats.',
+    kinds: ['web', 'integration'],
     title: 'UKT Payment - Tuition Billing Platform',
     context: 'Take-home project',
     period: '2026',
@@ -107,11 +117,22 @@ const entries: WorkItem[] = [
       'Kept campuses apart in the session, in every query, and in the database with composite foreign keys.',
       'Logged every notification before processing it, including broken and rejected ones.',
     ],
-    stack: ['React', 'TypeScript', 'NestJS', 'Prisma ORM', 'PostgreSQL', 'Payment Gateway', 'Docker', 'Web App'],
+    stack: [
+      'React',
+      'TypeScript',
+      'NestJS',
+      'Prisma ORM',
+      'PostgreSQL',
+      'Payment Gateway',
+      'Docker',
+      'Web App',
+    ],
     images: ['/projects/ukt-payment/invoices.webp', '/projects/ukt-payment/webhook-logs.webp'],
   },
   {
     id: 'purchase-request',
+    tagline: 'Request, approve or reject, with every step on record.',
+    kinds: ['web'],
     title: 'Purchase Request - Approval Workflow App',
     context: 'Take-home project',
     period: '2026',
@@ -124,11 +145,26 @@ const entries: WorkItem[] = [
       'Recalculated every total on the server and backed the key rules with database constraints.',
       'Packaged the app, API, and database to start with one Docker command.',
     ],
-    stack: ['React', 'TypeScript', 'NestJS', 'Prisma ORM', 'PostgreSQL', 'Workflow', 'Role-based access', 'Docker', 'Web App'],
-    images: ['/projects/purchase-request/request-list.webp', '/projects/purchase-request/manager-decision.webp'],
+    stack: [
+      'React',
+      'TypeScript',
+      'NestJS',
+      'Prisma ORM',
+      'PostgreSQL',
+      'Workflow',
+      'Role-based access',
+      'Docker',
+      'Web App',
+    ],
+    images: [
+      '/projects/purchase-request/request-list.webp',
+      '/projects/purchase-request/manager-decision.webp',
+    ],
   },
   {
     id: 'stock-sync',
+    tagline: 'Correct stock when sales arrive late, twice, or together.',
+    kinds: ['integration'],
     title: 'Stock Sync - Branch Stock Service',
     context: 'Take-home project',
     period: '2026',
@@ -141,11 +177,22 @@ const entries: WorkItem[] = [
       'Recorded each stock change with its old and new value in the same transaction.',
       'Added metrics, logs, a Grafana dashboard, three alerts, and a pipeline that tests and scans every push.',
     ],
-    stack: ['Node.js', 'Fastify', 'TypeScript', 'Prisma ORM', 'PostgreSQL', 'REST API', 'Docker', 'Grafana'],
+    stack: [
+      'Node.js',
+      'Fastify',
+      'TypeScript',
+      'Prisma ORM',
+      'PostgreSQL',
+      'REST API',
+      'Docker',
+      'Grafana',
+    ],
     images: ['/projects/stock-sync/dashboard.webp'],
   },
   {
     id: 'tid-sparepart',
+    tagline: 'Spare parts and the repairs that use them.',
+    kinds: ['web'],
     title: 'TID - Sparepart & Fleet Maintenance System',
     context: 'Motor Sights International · KFM-TID',
     period: '2025 — 2026',
@@ -164,6 +211,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'e-invoice',
+    tagline: 'Billing and payment on a microservices architecture.',
+    kinds: ['mobile', 'web', 'integration'],
     title: 'E-Invoice - Invoicing Platform',
     context: 'BEONE SOLUTION',
     period: '2023 — 2025',
@@ -184,6 +233,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'onda-gt',
+    tagline: 'Barcode scanning that posts straight into SAP.',
+    kinds: ['mobile', 'integration'],
     title: 'Onda GT - Warehouse Scanner App',
     context: 'BEONE SOLUTION x Onda',
     period: '2023 — 2025',
@@ -203,6 +254,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'juli-cake',
+    tagline: 'Menu, cart, and a delivery date the kitchen can make.',
+    kinds: ['web', 'freelance'],
     title: 'Juli Cake - Bakery Ordering Website',
     context: 'Freelance',
     period: '2026',
@@ -215,12 +268,23 @@ const entries: WorkItem[] = [
       'Put the menu and photos on Supabase with row-level security — public reads only active items, only the signed-in admin can write.',
       'Cached the menu on the device with a built-in fallback, so the shop never opens on an empty page.',
     ],
-    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'Web App', 'Responsive', 'WhatsApp'],
+    stack: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'Supabase',
+      'PostgreSQL',
+      'Web App',
+      'Responsive',
+      'WhatsApp',
+    ],
     images: ['/projects/juli-cake/hero.webp', '/projects/juli-cake/catalog.webp'],
     href: '',
   },
   {
     id: 'mamapa',
+    tagline: 'Recipe search, with AI suggestions when you have no idea.',
+    kinds: ['mobile'],
     title: 'mamAPA - Recipe App',
     context: 'Personal project',
     period: '2023',
@@ -239,6 +303,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'anniversary',
+    tagline: 'A live counter, a timeline, and a letter to open.',
+    kinds: ['web'],
     title: 'Anniversary - Personal Web Page',
     context: 'Personal project',
     period: '2026',
@@ -255,6 +321,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'tennis-cam',
+    tagline: 'Keeps the half second before and after the swing.',
+    kinds: ['mobile'],
     title: 'TennisCam - Motion-Triggered Camera App',
     context: 'Personal project · Prototype',
     period: '2026',
@@ -271,6 +339,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'travelaku',
+    tagline: 'Pick an Indonesian island, then build the trip.',
+    kinds: ['web'],
     title: 'Travelaku - Travel App',
     context: 'Personal project',
     period: '2024',
@@ -288,6 +358,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'healthcare-automation',
+    tagline: 'One patient visit treated as one workflow.',
+    kinds: ['web'],
     title: 'Healthcare - Workflow Automation',
     context: 'Personal project',
     period: '2025',
@@ -305,6 +377,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'barcode-system',
+    tagline: 'Bulk price labels from SAP or a spreadsheet.',
+    kinds: ['desktop', 'integration'],
     title: 'Ruby Barcode System - Label Printing App',
     context: 'BEONE SOLUTION',
     period: '2023 — 2025',
@@ -319,7 +393,14 @@ const entries: WorkItem[] = [
       'Tied sign-in to a device ID and surfaced the printer connection status in the header.',
       'Added a running activity log — file, sheets, rows processed, saves — so a 30,000-row import reads as progress, not a frozen window.',
     ],
-    stack: ['Flutter', 'Desktop App', 'SAP', 'System Integration', 'Barcode Printing', 'Excel Import'],
+    stack: [
+      'Flutter',
+      'Desktop App',
+      'SAP',
+      'System Integration',
+      'Barcode Printing',
+      'Excel Import',
+    ],
     images: [
       '/projects/barcode/catalogue.webp',
       '/projects/barcode/data-sync.webp',
@@ -329,6 +410,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'sap-addon-dongjin',
+    tagline: 'An add-on that extends SAP from the inside.',
+    kinds: ['integration'],
     title: 'DongJin - SAP Integration Add-on',
     context: 'BEONE SOLUTION x PT DongJin',
     period: '2023 — 2025',
@@ -346,6 +429,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'kjpp-hris',
+    tagline: 'HR moved off a legacy process.',
+    kinds: ['web'],
     title: 'HRIS - HR Information System',
     context: 'KJPP Karmanto dan Rekan',
     period: '2025',
@@ -364,6 +449,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'kjpp-data-pembanding',
+    tagline: 'The comparable records behind property valuations.',
+    kinds: ['web'],
     title: 'Data Pembanding - Comparable Data System',
     context: 'KJPP Karmanto dan Rekan',
     period: '2025',
@@ -382,6 +469,8 @@ const entries: WorkItem[] = [
   },
   {
     id: 'sap-djp',
+    tagline: 'Tax documents between SAP Business One and Coretax.',
+    kinds: ['integration'],
     title: 'SAP DJP - Tax Integration',
     context: 'BEONE SOLUTION',
     period: '2024 — 2025',
@@ -395,7 +484,15 @@ const entries: WorkItem[] = [
       'Ran the sync on a schedule, with manual send and resend for documents that cannot wait or have just been fixed.',
       'Documented the integration flow for ongoing maintenance.',
     ],
-    stack: ['System Integration', 'SAP', 'Node.js', 'Middleware', 'Coretax', 'Pajak Express', 'Compliance'],
+    stack: [
+      'System Integration',
+      'SAP',
+      'Node.js',
+      'Middleware',
+      'Coretax',
+      'Pajak Express',
+      'Compliance',
+    ],
     images: ['/projects/sap-djp/cover.webp'],
   },
   {
@@ -525,32 +622,55 @@ const visibleWork = workItems.filter(
 
 export const publishedWork: WorkItem[] =
   comingSoonSettings.placement === 'end'
-    ? [...visibleWork.filter((item) => !item.comingSoon), ...visibleWork.filter((item) => item.comingSoon)]
+    ? [
+        ...visibleWork.filter((item) => !item.comingSoon),
+        ...visibleWork.filter((item) => item.comingSoon),
+      ]
     : visibleWork;
 
-export const deliveredWork: WorkItem[] = publishedWork.filter(
-  (item) => !item.comingSoon && !item.placeholder,
-);
+const PROJECT_ORDER = [
+  'wms',
+  'wms-mobile',
+  'work-order',
+  'tanah-penida',
+  'juli-cake',
+  'sap-djp',
+  'onda-gt',
+  'barcode-system',
+  'stock-sync',
+  'tennis-cam',
+  'mamapa',
+  'travelaku',
+  'healthcare-automation',
+  'tid-sparepart',
+  'kjpp-data-pembanding',
+  'kjpp-hris',
+  'sap-addon-dongjin',
+  'purchase-request',
+  'anniversary',
+  'ukt-payment',
+  'e-invoice',
+];
 
-const upcomingWork: WorkItem[] = workItems.filter((item) => !item.draft && item.comingSoon);
-
-export const upcomingCount = comingSoonSettings.showCount ? upcomingWork.length : 0;
-
-export const featuredWork: WorkItem | undefined =
-  publishedWork.find((item) => item.featured) ?? publishedWork[0];
-
-const HOME_HIGHLIGHTS = 2;
-
-function latestYear(item: WorkItem): number {
-  const years = item.period.match(/\d{4}/g) ?? [];
-  return years.reduce((newest, year) => Math.max(newest, Number(year)), 0);
+function rankOf(item: WorkItem): number {
+  const rank = PROJECT_ORDER.indexOf(item.id);
+  return rank === -1 ? PROJECT_ORDER.length : rank;
 }
 
-export const highlightedWork: WorkItem[] = publishedWork
-  .filter((item) => item.id !== featuredWork?.id && !item.comingSoon)
-  .sort((a, b) => latestYear(b) - latestYear(a))
-  .slice(0, HOME_HIGHLIGHTS);
+export const orderedWork: WorkItem[] = [...publishedWork].sort((a, b) => rankOf(a) - rankOf(b));
 
+export function findWork(id: string): WorkItem | undefined {
+  return publishedWork.find((item) => item.id === id);
+}
+
+export function nextWork(id: string): WorkItem {
+  const position = orderedWork.findIndex((item) => item.id === id);
+  return orderedWork[(position + 1) % orderedWork.length];
+}
+
+export function nameOf(item: WorkItem): string {
+  return item.shortTitle ?? item.title.split(' - ')[0];
+}
 
 export const workTags: string[] = Object.entries(
   publishedWork.reduce<Record<string, number>>((counts, item) => {

@@ -1,0 +1,33 @@
+.stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11.5%/5.4%;
+  background: #fff;
+}
+[data-part='lid'] .stack {
+  border-radius: 1.4vmin 1.4vmin 0 0;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(9%);
+  transition:
+    opacity 0.5s,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.screen > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.past {
+  transform: translateX(-9%);
+}
+.current {
+  opacity: 1;
+  transform: none;
+}

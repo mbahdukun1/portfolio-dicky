@@ -1,0 +1,111 @@
+.sequence {
+  display: grid;
+  gap: clamp(40px, 9vw, 140px);
+  align-items: center;
+  margin-top: clamp(50px, 6vw, 80px);
+}
+.list {
+  grid-template-columns: minmax(0, 440px) minmax(0, 310px);
+  justify-content: space-between;
+  padding-right: 9%;
+}
+.phone {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  padding-right: 9%;
+}
+.laptop {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+}
+.sequence ol {
+  display: grid;
+}
+.sequence li {
+  font-size: clamp(1.5rem, 3.1vw, 2.6rem);
+  font-weight: 560;
+  font-stretch: 105%;
+  letter-spacing: -0.026em;
+  line-height: 1.14;
+  color: var(--step-idle, #6f6f6b);
+  transition: color 0.4s;
+}
+.sequence li button {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  width: 100%;
+  padding: 7px 0;
+  text-align: left;
+}
+.sequence li button:hover {
+  color: var(--step-hover, #bdbdba);
+}
+.sequence .done {
+  color: var(--step-done, #8a8a87);
+}
+.sequence .active,
+.sequence .active button:hover {
+  color: #fff;
+}
+.sequence small {
+  width: 1.4em;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+.sequence em {
+  display: block;
+  max-width: 36ch;
+  max-height: 0;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: -0.011em;
+  line-height: 1.45;
+  color: var(--step-detail, #c9c9c6);
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.5s,
+    opacity 0.5s,
+    margin 0.5s;
+}
+.active em {
+  max-height: 140px;
+  margin: 8px 0 14px;
+  opacity: 1;
+}
+@media (max-width: 860px) {
+  .sequence {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .sequence > :last-child {
+    order: -1;
+  }
+  .sequence > [data-part='phone'] {
+    width: 240px;
+    margin: auto;
+  }
+  .sequence li {
+    font-size: 1.5rem;
+  }
+  .sequence small {
+    width: 1em;
+  }
+  .list li {
+    font-size: 1.2rem;
+  }
+  .list li button {
+    min-height: 30px;
+    padding: 3px 0;
+  }
+  .list > [data-part='phone'] {
+    height: 366px;
+    aspect-ratio: auto;
+    border-radius: 30px 30px 14px 14px;
+    overflow: hidden;
+  }
+  .list [data-part='stack'] {
+    border-radius: 26px 26px 10px 10px;
+  }
+}

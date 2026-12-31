@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 
 import { toHref } from '@/context/router-context';
 import { useRouter } from '@/hooks/useRouter';
@@ -7,6 +7,7 @@ interface LinkProps {
   to: string;
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
   onClick?: () => void;
   ariaLabel?: string;
   ariaCurrent?: 'page' | 'true';
@@ -22,6 +23,7 @@ export function Link({
   to,
   children,
   className,
+  style,
   onClick,
   ariaLabel,
   ariaCurrent,
@@ -50,6 +52,7 @@ export function Link({
     <a
       href={toHref(to)}
       className={className}
+      style={style}
       onClick={handleClick}
       aria-label={ariaLabel}
       aria-current={ariaCurrent}

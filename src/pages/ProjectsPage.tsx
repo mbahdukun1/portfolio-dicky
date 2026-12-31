@@ -1,102 +1,50 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 import { Container } from '@/components/layout/Container';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { ProjectCard } from '@/components/sections/ProjectCard';
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
-import { publishedWork, upcomingCount, workTags } from '@/data/work';
-import { cn } from '@/lib/cn';
+import { PillGroup } from '@/components/ui/PillGroup';
+import { orderedWork, workTags } from '@/data/work';
 
 import styles from './ProjectsPage.module.css';
 
 const ALL = 'All';
 
+const FILTERS = [ALL, ...workTags].map((tag) => ({ value: tag, label: tag }));
+
 export function ProjectsPage() {
   const [tag, setTag] = useState(ALL);
 
-  const filtered = useMemo(
-    () =>
-      tag === ALL ? publishedWork : publishedWork.filter((item) => item.stack.includes(tag)),
-    [tag],
-  );
-
-  const years = publishedWork.map((item) => item.period.slice(0, 4));
-  const oldest = years.reduce((a, b) => (a < b ? a : b), years[0] ?? '');
+  const shown = tag === ALL ? orderedWork : orderedWork.filter((item) => item.stack.includes(tag));
 
   return (
     <>
       <PageIntro
-        eyebrow="Project archive"
-        title="Everything, not only the highlights"
-        lede="From enterprise platforms to things I built for myself. Each entry says what it does and what I contributed."
-        meta={[
-          { label: 'Projects', value: String(publishedWork.length) },
-          ...(upcomingCount > 0
-            ? [{ label: 'Coming soon', value: String(upcomingCount) }]
-            : []),
-          { label: 'Since', value: oldest },
-          { label: 'Technologies', value: String(workTags.length) },
-        ]}
+        title={`All ${orderedWork.length} projects.`}
+        lede="From enterprise platforms to things I built for myself. Pick a technology, or open any of them."
       />
 
       <section className={styles.body} aria-label="All projects">
         <Container>
-          <div className={styles.filters} role="group" aria-label="Filter by technology">
-            <button
-              type="button"
-              className={cn(styles.chip, tag === ALL && styles.chipActive)}
-              aria-pressed={tag === ALL}
-              onClick={() => setTag(ALL)}
-            >
-              All
-              <span className={styles.chipCount}>{publishedWork.length}</span>
-            </button>
-
-            {workTags.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={cn(styles.chip, tag === item && styles.chipActive)}
-                aria-pressed={tag === item}
-                onClick={() => setTag(item)}
-              >
-                {item}
-                <span className={styles.chipCount}>
-                  {publishedWork.filter((project) => project.stack.includes(item)).length}
-                </span>
-              </button>
-            ))}
-          </div>
+          <PillGroup label="Filter by technology" options={FILTERS} value={tag} onChange={setTag} />
 
           <p className={styles.count} aria-live="polite">
-            {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
+            {shown.length} {shown.length === 1 ? 'project' : 'projects'}
             {tag === ALL ? '' : ` using ${tag}`}
           </p>
 
-          <div className={styles.grid}>
-            {filtered.map((item, index) => (
-              <ProjectCard
-                key={item.id}
-                item={item}
-                revealDelay={Math.min(index, 5) * 60}
-              />
+          <div key={tag} className={styles.grid}>
+            {shown.map((item, index) => (
+              <ProjectCard key={item.id} item={item} delay={(index % 3) * 90} />
             ))}
           </div>
 
           <div className={styles.outro}>
-            <p className={styles.outroText}>
-              Something here worth a longer conversation?
-            </p>
-
-            <div className={styles.outroActions}>
-              <Button to="/experience" variant="secondary">
-                Read the journey
-              </Button>
-              <Button to="/#contact" trailing={<Icon name="arrow-up-right" size={16} />}>
-                Get in touch
-              </Button>
-            </div>
+            <Button to="/#contact">Get in touch</Button>
+            <Button to="/experience" variant="link">
+              Read the journey
+            </Button>
           </div>
         </Container>
       </section>

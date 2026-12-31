@@ -1,57 +1,30 @@
 import type { ReactNode } from 'react';
 
 import { Container } from '@/components/layout/Container';
-import { Icon } from '@/components/ui/Icon';
-import { Link } from '@/components/ui/Link';
+import { RisingText } from '@/components/ui/RisingText';
+import { revealDelay } from '@/lib/style';
 
 import styles from './PageIntro.module.css';
 
 interface PageIntroProps {
-  eyebrow: string;
   title: string;
   lede: string;
-  backTo?: string;
-  backLabel?: string;
   meta?: { value: string; label: string }[];
-  titleTransition?: string;
   children?: ReactNode;
 }
 
-export function PageIntro({
-  eyebrow,
-  title,
-  lede,
-  backTo = '/',
-  backLabel = 'Back to home',
-  meta,
-  titleTransition,
-  children,
-}: PageIntroProps) {
+export function PageIntro({ title, lede, meta, children }: PageIntroProps) {
   return (
     <header className={styles.intro}>
-      <span className={styles.pattern} aria-hidden="true" />
-
-      <Container className={styles.body}>
-        <Link to={backTo} className={styles.back}>
-          <Icon name="arrow-up-right" size={14} className={styles.backIcon} />
-          {backLabel}
-        </Link>
-
-        <p className={styles.eyebrow}>
-          <span className={styles.rule} aria-hidden="true" />
-          {eyebrow}
+      <Container>
+        <RisingText as="h1" text={title} className={styles.title} />
+        <p className={styles.lede} data-reveal="" style={revealDelay(260)}>
+          {lede}
         </p>
-
-        <h1
-          className={styles.title}
-          style={titleTransition ? { viewTransitionName: titleTransition } : undefined}
-        >
-          {title}
-        </h1>
-        <p className={styles.lede}>{lede}</p>
+        {children}
 
         {meta && meta.length > 0 ? (
-          <dl className={styles.meta}>
+          <dl className={styles.meta} data-reveal="stagger">
             {meta.map((entry) => (
               <div key={entry.label}>
                 <dt>{entry.label}</dt>
@@ -60,8 +33,6 @@ export function PageIntro({
             ))}
           </dl>
         ) : null}
-
-        {children}
       </Container>
     </header>
   );

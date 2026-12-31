@@ -6,11 +6,11 @@ import { profile } from '@/data/profile';
 
 import styles from './Footer.module.css';
 
-export function Footer() {
+export function Footer({ light }: { light: boolean }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-tone={light ? 'light' : undefined}>
       <Container className={styles.inner}>
         <div className={styles.identity}>
           <p className={styles.name}>{profile.name}</p>
@@ -42,9 +42,7 @@ export function Footer() {
               href={social.href}
               aria-label={social.label}
               title={social.label}
-              {...(social.icon === 'mail'
-                ? {}
-                : { target: '_blank', rel: 'noreferrer noopener' })}
+              {...(social.icon === 'mail' ? {} : { target: '_blank', rel: 'noreferrer noopener' })}
             >
               <Icon name={social.icon} size={18} />
             </a>

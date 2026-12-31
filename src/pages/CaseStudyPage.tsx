@@ -1,218 +1,220 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { Container } from '@/components/layout/Container';
-import { PageIntro } from '@/components/layout/PageIntro';
+import { ProjectScene } from '@/components/scenes/ProjectScene';
+import { scenes } from '@/components/scenes/scenes';
 import { IntegrationMap } from '@/components/sections/IntegrationMap';
 import { PhoneShowcase } from '@/components/sections/PhoneShowcase';
 import { ShotFrame } from '@/components/sections/ShotFrame';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
+import { CountUp } from '@/components/ui/CountUp';
 import { Lightbox } from '@/components/ui/Lightbox';
-import { caseStudies, findCaseStudy } from '@/data/caseStudies';
+import { Link } from '@/components/ui/Link';
+import { RisingText } from '@/components/ui/RisingText';
+import { findCaseStudy } from '@/data/caseStudies';
 import { integrations } from '@/data/integrations';
-import { NotFoundPage } from '@/pages/NotFoundPage';
-import { publishedWork } from '@/data/work';
-import { useLitSteps } from '@/hooks/useLitSteps';
+import { findWork, nameOf, nextWork } from '@/data/work';
 import { cn } from '@/lib/cn';
-import { CASE_TITLE_TRANSITION } from '@/lib/transitions';
-import { revealDelay } from '@/lib/style';
-import type { CaseStudy } from '@/types/portfolio';
+import { formatYears } from '@/lib/date';
+import { cssVars, revealDelay } from '@/lib/style';
+import { SCENE_TRANSITION } from '@/lib/transitions';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+import type { CaseChapter, Shot, WorkItem } from '@/types/portfolio';
 
 import styles from './CaseStudyPage.module.css';
 
-interface CaseStudyPageProps {
-  study: CaseStudy;
+interface ChapterProps {
+  chapter: CaseChapter;
+  shots: Shot[];
+  onOpen: (shot: Shot) => void;
 }
 
-export function CaseStudyRoute({ slug }: { slug: string }) {
-  const study = findCaseStudy(slug);
-  return study ? <CaseStudyPage study={study} /> : <NotFoundPage />;
-}
+function Chapter({ chapter, shots, onOpen }: ChapterProps) {
+  const paragraphs = chapter.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>);
 
-export function CaseStudyPage({ study }: CaseStudyPageProps) {
-  const [openShot, setOpenShot] = useState<number | null>(null);
-  const stepsRef = useRef<HTMLOListElement>(null);
+  if (shots.length === 0) {
+    return (
+      <section className={cn(styles.chapter, styles.textOnly)} data-reveal="">
+        <h2>{chapter.heading}</h2>
+        <div>{paragraphs}</div>
+      </section>
+    );
+  }
 
-  useLitSteps(stepsRef);
-
-  const project = publishedWork.find((item) => item.id === study.slug);
-  const stack = project?.stack ?? [];
-
-  const indexOfShot = (id: string) => study.gallery.findIndex((shot) => shot.id === id);
-  
-  const wideSet = study.gallery.every((shot) => shot.shape === 'wide');
-  const phoneShots = useMemo(
-    () => study.gallery.filter((shot) => shot.shape !== 'wide'),
-    [study.gallery],
-  );
-  const integration = integrations[study.slug];
-
-  const position = caseStudies.findIndex((item) => item.slug === study.slug);
-  const next = caseStudies[(position + 1) % caseStudies.length];
+  const [cover, ...rest] = shots;
 
   return (
-    <>
-      <PageIntro
-        eyebrow={study.context}
-        title={study.title}
-        lede={study.lede}
-        backTo="/projects"
-        backLabel="Back to projects"
-        titleTransition={CASE_TITLE_TRANSITION}
-        meta={[
-          { label: 'Role', value: study.role },
-          { label: 'Platform', value: study.platform },
-          { label: 'Period', value: study.period },
-          ...(study.gallery.length > 0
-            ? [{ label: 'Screens', value: String(study.gallery.length) }]
-            : []),
-        ]}
-      >
-        {stack.length > 0 ? (
-          <div className={styles.stack}>
-            {stack.map((tech) => (
-              <Badge key={tech}>{tech}</Badge>
+    <section className={styles.chapter} data-reveal="">
+      <div className={styles.copy}>
+        <h2>{chapter.heading}</h2>
+        {paragraphs}
+      </div>
+
+      <div className={styles.shots}>
+        <ShotFrame
+          shot={cover}
+          onOpen={() => onOpen(cover)}
+          showCaption={false}
+          className={cn(cover.shape !== 'wide' && styles.phoneCover)}
+        />
+        {rest.length > 0 ? (
+          <div className={styles.thumbnails}>
+            {rest.map((shot) => (
+              <ShotFrame
+                key={shot.id}
+                shot={shot}
+                onOpen={() => onOpen(shot)}
+                showCaption={false}
+              />
             ))}
           </div>
         ) : null}
-      </PageIntro>
+      </div>
+    </section>
+  );
+}
 
-      <article className={styles.body}>
+function shotsOf(chapter: CaseChapter, gallery: Shot[]): Shot[] {
+  return (chapter.shots ?? [])
+    .map((id) => gallery.find((shot) => shot.id === id))
+    .filter((shot) => shot !== undefined);
+}
+
+function ProjectDetail({ item }: { item: WorkItem }) {
+  const [openShot, setOpenShot] = useState<number | null>(null);
+
+  const study = findCaseStudy(item.id);
+  const integration = integrations[item.id];
+  const next = nextWork(item.id);
+
+  const gallery = useMemo(() => study?.gallery ?? [], [study]);
+  const phoneShots = useMemo(() => gallery.filter((shot) => shot.shape !== 'wide'), [gallery]);
+  const isWideSet = gallery.every((shot) => shot.shape === 'wide');
+
+  const open = (shot: Shot) => setOpenShot(gallery.indexOf(shot));
+
+  const facts = [
+    ...(study
+      ? [
+          { label: 'Role', value: study.role },
+          { label: 'Platform', value: study.platform },
+        ]
+      : []),
+    { label: 'Built with', value: item.stack.join(', ') },
+  ];
+
+  return (
+    <>
+      <article className={styles.page}>
         <Container>
-          {study.highlights && study.highlights.length > 0 ? (
-            <dl className={styles.highlights} aria-label="At a glance">
-              {study.highlights.map((highlight, index) => (
-                <div
-                  key={highlight.label}
-                  className={styles.highlight}
-                  data-reveal=""
-                  style={revealDelay(index * 70)}
-                >
-                  <dt className={styles.highlightLabel}>{highlight.label}</dt>
-                  <dd className={styles.highlightValue}>{highlight.value}</dd>
+          <header>
+            <Link to="/projects" className={styles.back}>
+              All projects
+            </Link>
+            <RisingText as="h1" text={nameOf(item)} className={styles.title} />
+            <p className={styles.context}>
+              {item.context}, {formatYears(item.period)}
+            </p>
+            <p className={styles.lede} data-reveal="" style={revealDelay(180)}>
+              {study?.lede ?? item.description}
+            </p>
+            {item.href ? (
+              <Button href={item.href} external className={styles.live}>
+                Visit the live site
+              </Button>
+            ) : null}
+          </header>
+
+          <div className={styles.media} style={{ viewTransitionName: SCENE_TRANSITION }}>
+            <ProjectScene id={item.id} whole className={styles.scene} />
+          </div>
+
+          {study?.highlights ? (
+            <dl className={styles.highlights} data-reveal="stagger">
+              {study.highlights.map((highlight) => (
+                <div key={highlight.label}>
+                  <dt>{highlight.label}</dt>
+                  <dd>
+                    <CountUp value={highlight.value} />
+                  </dd>
                 </div>
               ))}
             </dl>
           ) : null}
 
-          <section className={styles.overview} data-reveal="">
-            {study.overview.map((paragraph, index) => (
-              <p key={paragraph} className={index === 0 ? styles.lead : undefined}>
-                {paragraph}
-              </p>
-            ))}
-          </section>
-
-          <PhoneShowcase
-            shots={phoneShots}
-            onOpen={(shot) => setOpenShot(indexOfShot(shot.id))}
-            className={styles.flow}
-          >
-            <header className={styles.blockHead} data-reveal="">
-              <p className={styles.eyebrow}>In the hand</p>
-              <h2 className={styles.blockTitle}>Turn the device over</h2>
-              <p className={styles.blockLede}>
-                Drag the phone to spin it, step through the screens, or open any of them full size.
-              </p>
-            </header>
-          </PhoneShowcase>
-
-          <section className={styles.flow} aria-labelledby="flow-heading">
-            <header className={styles.blockHead} data-reveal="">
-              <p className={styles.eyebrow}>End to end</p>
-              <h2 id="flow-heading" className={styles.blockTitle}>
-                How the app runs, start to finish
-              </h2>
-            </header>
-
-            <ol className={styles.steps} ref={stepsRef}>
-              {study.flow.map((step, index) => (
-                <li
-                  key={step.title}
-                  className={styles.step}
-                  data-reveal=""
-                  style={revealDelay(Math.min(index, 5) * 60)}
-                >
-                  <span className={styles.stepIndex} aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className={styles.stepTitle}>{step.title}</h3>
-                    <p className={styles.stepDetail}>{step.detail}</p>
-                  </div>
-                </li>
+          {study ? (
+            <section className={styles.overview} data-reveal="stagger">
+              {study.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
-            </ol>
-          </section>
-
-          {integration ? (
-            <section className={styles.flow} aria-labelledby="systems-heading">
-              <header className={styles.blockHead} data-reveal="">
-                <p className={styles.eyebrow}>Systems</p>
-                <h2 id="systems-heading" className={styles.blockTitle}>
-                  Where the data moves
-                </h2>
-                <p className={styles.blockLede}>
-                  Every system this app has to agree with, and which way the data flows between
-                  them.
-                </p>
-              </header>
-
-              <IntegrationMap map={integration} />
             </section>
           ) : null}
 
-          {study.chapters.map((chapter) => (
-            <section
-              key={chapter.id}
-              className={styles.chapter}
-              aria-labelledby={`${chapter.id}-heading`}
-            >
-              <div className={styles.prose} data-reveal="">
-                <h2 id={`${chapter.id}-heading`} className={styles.chapterTitle}>
-                  {chapter.heading}
-                </h2>
-
-                {chapter.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+          {study ? (
+            <section className={styles.block} aria-labelledby="flow-heading">
+              <h2 id="flow-heading">How it works</h2>
+              <ol
+                className={styles.flow}
+                tabIndex={0}
+                aria-labelledby="flow-heading"
+                data-reveal="stagger"
+              >
+                {study.flow.map((step, index) => (
+                  <li key={step.title}>
+                    <small>{index + 1}</small>
+                    <h3>{step.title}</h3>
+                    <p>{step.detail}</p>
+                  </li>
                 ))}
-              </div>
-
-              {chapter.shots && chapter.shots.length > 0 ? (
-                <div className={cn(styles.shots, wideSet && styles.wideSet)}>
-                  {chapter.shots.map((id, index) => {
-                    const shotIndex = indexOfShot(id);
-                    const shot = study.gallery[shotIndex];
-                    if (!shot) return null;
-
-                    return (
-                      <div
-                        key={shot.id}
-                        className={shot.shape === 'wide' ? styles.shotWide : undefined}
-                        data-reveal=""
-                        style={revealDelay(Math.min(index, 4) * 60)}
-                      >
-                        <ShotFrame
-                          shot={shot}
-                          onOpen={() => setOpenShot(shotIndex)}
-                          showCaption={false}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : null}
+              </ol>
             </section>
-          ))}
+          ) : null}
 
-          {study.outcomes && study.outcomes.length > 0 ? (
-            <section className={styles.outcomes} data-reveal="" aria-labelledby="outcomes-heading">
-              <h2 id="outcomes-heading" className={styles.outcomesTitle}>
-                What changed
-              </h2>
+          {study ? (
+            <div>
+              {study.chapters.map((chapter) => (
+                <Chapter
+                  key={chapter.id}
+                  chapter={chapter}
+                  shots={shotsOf(chapter, gallery)}
+                  onOpen={open}
+                />
+              ))}
+            </div>
+          ) : null}
 
-              <ul className={styles.outcomesList}>
+          {integration ? (
+            <section className={styles.block} aria-labelledby="systems-heading">
+              <h2 id="systems-heading">Where the data moves</h2>
+              <p className={styles.blockLede}>
+                Every system this app has to agree with, and which way the data flows.
+              </p>
+              <IntegrationMap map={integration} className={styles.blockBody} />
+            </section>
+          ) : null}
+
+          <PhoneShowcase shots={phoneShots} onOpen={open} className={styles.block}>
+            <div className={styles.phoneHead}>
+              <h2>Turn the phone over</h2>
+              <p className={styles.blockLede}>Drag it to spin, or step through the screens.</p>
+            </div>
+          </PhoneShowcase>
+
+          {item.contributions.length > 0 ? (
+            <section className={styles.block}>
+              <h2>What I did</h2>
+              <ul className={styles.list} data-reveal="stagger">
+                {item.contributions.map((contribution) => (
+                  <li key={contribution}>{contribution}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {study?.outcomes && study.outcomes.length > 0 ? (
+            <section className={styles.block}>
+              <h2>What changed</h2>
+              <ul className={styles.list} data-reveal="stagger">
                 {study.outcomes.map((outcome) => (
                   <li key={outcome}>{outcome}</li>
                 ))}
@@ -220,60 +222,46 @@ export function CaseStudyPage({ study }: CaseStudyPageProps) {
             </section>
           ) : null}
 
-          {study.gallery.length > 0 ? (
-          <section className={styles.gallery} aria-labelledby="gallery-heading">
-            <header className={styles.blockHead} data-reveal="">
-              <p className={styles.eyebrow}>Every screen</p>
-              <h2 id="gallery-heading" className={styles.blockTitle}>
-                The full walkthrough
-              </h2>
-              <p className={styles.blockLede}>
-                {study.gallery.length} screens from the app. Click any of them to see it full size —
-                arrow keys move through the set.
-              </p>
-            </header>
+          <dl className={cn(styles.block, styles.facts)} data-reveal="stagger">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
 
-            <div className={cn(styles.galleryGrid, wideSet && styles.wideSet)}>
-              {study.gallery.map((shot, index) => (
-                <div
-                  key={shot.id}
-                  className={shot.shape === 'wide' ? styles.shotWide : undefined}
-                  data-reveal=""
-                  style={revealDelay(Math.min(index, 5) * 50)}
-                >
-                  <ShotFrame shot={shot} onOpen={() => setOpenShot(index)} />
-                </div>
-              ))}
-            </div>
-          </section>
+          {gallery.length > 0 ? (
+            <section className={styles.block} aria-labelledby="gallery-heading">
+              <h2 id="gallery-heading">Every screen</h2>
+              <div className={cn(styles.gallery, isWideSet && styles.wideGallery)}>
+                {gallery.map((shot, index) => (
+                  <div
+                    key={shot.id}
+                    className={cn(!isWideSet && shot.shape === 'wide' && styles.wideShot)}
+                    data-reveal=""
+                  >
+                    <ShotFrame shot={shot} onOpen={() => setOpenShot(index)} />
+                  </div>
+                ))}
+              </div>
+            </section>
           ) : null}
 
-          <nav className={styles.outro} aria-label="Keep reading">
-            <div>
-              <p className={styles.outroLabel}>Next case study</p>
-              <p className={styles.outroTitle}>{next?.title}</p>
-            </div>
-
-            <div className={styles.outroActions}>
-              <Button to="/projects" variant="secondary">
-                All projects
-              </Button>
-              {next && next.slug !== study.slug ? (
-                <Button
-                  to={`/projects/${next.slug}`}
-                  trailing={<Icon name="arrow-up-right" size={16} />}
-                >
-                  Read it
-                </Button>
-              ) : null}
-            </div>
-          </nav>
+          <Link
+            to={`/projects/${next.id}`}
+            className={cn(styles.block, styles.next, scenes[next.id]?.darkText && styles.darkText)}
+            style={cssVars({ '--next': scenes[next.id]?.background ?? 'var(--surface)' })}
+          >
+            <small>Next project</small>
+            {next.title}
+          </Link>
         </Container>
       </article>
 
       {openShot !== null ? (
         <Lightbox
-          shots={study.gallery}
+          shots={gallery}
           index={openShot}
           onClose={() => setOpenShot(null)}
           onNavigate={setOpenShot}
@@ -281,4 +269,9 @@ export function CaseStudyPage({ study }: CaseStudyPageProps) {
       ) : null}
     </>
   );
+}
+
+export function CaseStudyPage({ slug }: { slug: string }) {
+  const item = findWork(slug);
+  return item ? <ProjectDetail item={item} /> : <NotFoundPage />;
 }

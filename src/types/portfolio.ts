@@ -1,12 +1,5 @@
 export type SectionId =
-  | 'home'
-  | 'about'
-  | 'experience'
-  | 'skills'
-  | 'work'
-  | 'education'
-  | 'colophon'
-  | 'contact';
+  'work' | 'cases' | 'stack' | 'projects' | 'experience' | 'services' | 'contact';
 
 export interface NavItem {
   id: SectionId;
@@ -54,8 +47,6 @@ export interface Profile {
   socials: SocialLink[];
 }
 
-export type SectionPattern = 'beam' | 'stripes' | 'rules' | 'dots' | 'rings' | 'glow';
-
 export type ExperienceTrack = 'software' | 'earlier';
 
 export interface Experience {
@@ -78,17 +69,12 @@ export interface Experience {
   story?: string[];
 }
 
-export interface SkillGroup {
-  id: string;
-  title: string;
-  icon: IconName;
-  description: string;
-  items: string[];
-}
+export type ProjectKind = 'web' | 'mobile' | 'integration' | 'desktop' | 'freelance';
 
 export interface WorkItem {
   id: string;
   title: string;
+  shortTitle?: string;
   context: string;
   period: string;
   description: string;
@@ -99,8 +85,8 @@ export interface WorkItem {
   image?: string;
   images?: string[];
   coverShape?: 'phone' | 'wide';
-  /** The single hero project on the home page. */
-  featured?: boolean;
+  kinds?: ProjectKind[];
+  tagline?: string;
   comingSoon?: boolean;
   placeholder?: boolean;
   draft?: boolean;
@@ -142,31 +128,11 @@ export interface CaseStudy {
   outcomes?: string[];
 }
 
-export interface EducationItem {
-  id: string;
-  institution: string;
-  qualification: string;
-  field: string;
-  start: string;
-  end: string;
-}
-
-export interface Certification {
-  id: string;
-  name: string;
-  issuer: string;
-}
-
-export interface Stat {
-  value: string;
-  label: string;
-  detail: string;
-}
-
 export interface Service {
   id: string;
   icon: IconName;
   title: string;
+  brief: string;
   summary: string;
   includes: string[];
   timeline: string;

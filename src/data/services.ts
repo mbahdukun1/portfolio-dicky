@@ -5,6 +5,8 @@ export const services: Service[] = [
     id: 'business-systems',
     icon: 'database',
     title: 'Business systems',
+    brief:
+      'Inventory, orders, warehouse, or approvals moved out of spreadsheets and into one web app your team uses.',
     summary:
       'Inventory, orders, warehouse, or approvals that still live in spreadsheets and chat groups — turned into one web app your team actually uses.',
     includes: [
@@ -13,8 +15,8 @@ export const services: Service[] = [
       'Reports and exports your accountant will accept',
       'Deployment to your server or a managed cloud',
     ],
-    timeline: 'Typically 4–10 weeks',
-    startingPrice: 15_000_000,
+    timeline: 'Usually 4 to 10 weeks',
+    startingPrice: 8_000_000,
     stack: ['React', 'NestJS', 'PostgreSQL'],
     proof: { label: 'See the WMS case study', to: '/projects/wms' },
   },
@@ -22,6 +24,8 @@ export const services: Service[] = [
     id: 'mobile-apps',
     icon: 'code',
     title: 'Mobile apps',
+    brief:
+      'Android and iOS apps for field teams or customers, including apps that keep working offline.',
     summary:
       'Android and iOS apps for field teams or customers, including apps that keep working offline and sync when the signal comes back.',
     includes: [
@@ -30,8 +34,8 @@ export const services: Service[] = [
       'Barcode scanning, camera, and device printing',
       'Play Store and App Store release',
     ],
-    timeline: 'Typically 4–8 weeks',
-    startingPrice: 15_000_000,
+    timeline: 'Usually 4 to 8 weeks',
+    startingPrice: 8_000_000,
     stack: ['Flutter', 'React Native', 'Node.js'],
     proof: { label: 'See the WMS Mobile case study', to: '/projects/wms-mobile' },
   },
@@ -39,6 +43,7 @@ export const services: Service[] = [
     id: 'integrations',
     icon: 'server',
     title: 'ERP and API integrations',
+    brief: 'ERP, tax, payment gateways, and marketplaces connected, so nobody copies data by hand.',
     summary:
       'Connecting the systems you already pay for — ERP, tax, payment gateways, marketplaces — so data stops being copied by hand.',
     includes: [
@@ -47,8 +52,8 @@ export const services: Service[] = [
       'Queues and retries so a failed sync never loses data',
       'Monitoring and logs you can read without me',
     ],
-    timeline: 'Typically 2–6 weeks',
-    startingPrice: 10_000_000,
+    timeline: 'Usually 2 to 6 weeks',
+    startingPrice: 5_000_000,
     stack: ['NestJS', 'Redis', 'BullMQ'],
     proof: { label: 'See the SAP to DJP case study', to: '/projects/sap-djp' },
   },
@@ -56,6 +61,7 @@ export const services: Service[] = [
     id: 'websites',
     icon: 'globe',
     title: 'Websites for small businesses',
+    brief: 'A fast site with a catalogue, WhatsApp ordering, and pages you can update yourself.',
     summary:
       'A fast, good-looking site with the pieces a small business needs: menu or catalogue, ordering through WhatsApp, and a page you can update yourself.',
     includes: [
@@ -64,8 +70,8 @@ export const services: Service[] = [
       'Basic SEO, analytics, and Google Business setup',
       'Domain, hosting, and SSL handled for you',
     ],
-    timeline: 'Typically 1–3 weeks',
-    startingPrice: 3_000_000,
+    timeline: 'Usually 1 to 3 weeks',
+    startingPrice: 1_500_000,
     stack: ['React', 'TypeScript', 'Supabase'],
     proof: { label: 'See the Juli Cake case study', to: '/projects/juli-cake' },
   },

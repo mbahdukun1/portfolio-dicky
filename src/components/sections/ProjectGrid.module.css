@@ -1,0 +1,19 @@
+.filters {
+  margin-top: 36px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px 20px;
+  margin-top: 34px;
+}
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

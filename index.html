@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,14 +11,7 @@
       name="description"
       content="Dicky Maulana — Software Engineer and Full Stack Developer based in Jakarta, Indonesia. Building scalable web, mobile, and integration systems with React, Node.js, and .NET." />
     <meta name="author" content="Dicky Maulana" />
-    <meta
-      name="theme-color"
-      content="#0b0d10"
-      media="(prefers-color-scheme: dark)" />
-    <meta
-      name="theme-color"
-      content="#f1f2ef"
-      media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dicky Maulana" />
@@ -91,7 +84,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap"
       rel="stylesheet" />
 
     <script>
@@ -104,24 +97,6 @@
             history.replaceState(null, "", redirect);
           }
         } catch (error) {}
-      })();
-
-      (function () {
-        try {
-          var stored = localStorage.getItem("dm-portfolio-theme");
-          var prefersLight =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: light)").matches;
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : prefersLight
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (error) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
       })();
     </script>
   </head>

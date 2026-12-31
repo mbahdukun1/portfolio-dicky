@@ -38,24 +38,18 @@ export function readPalette() {
     computed.getPropertyValue(name).replace(/\s+/g, ' ').trim() || fallback;
 
   return {
-    surface: parseCssColor(token('--surface', '#12161c')),
+    surface: parseCssColor(token('--surface', '#161616')),
     border: parseCssColor(token('--border-strong', 'rgba(255, 255, 255, 0.18)')),
-    accent: parseCssColor(token('--accent', '#2dd4bf')),
-    accentText: token('--accent', '#2dd4bf'),
-    primaryText: token('--text-primary', '#e9ecef'),
-    secondaryText: token('--text-secondary', '#a8b0bb'),
-    bgText: token('--bg', '#0b0d10'),
-    sans: token('--font-sans', 'Inter, system-ui, sans-serif'),
+    accent: parseCssColor(token('--accent', '#f4f4f2')),
+    accentText: token('--accent', '#f4f4f2'),
+    primaryText: token('--text-primary', '#f4f4f2'),
+    secondaryText: token('--text-secondary', '#a3a3a0'),
+    bgText: token('--bg', '#000'),
+    sans: token('--font-sans', 'system-ui, sans-serif'),
   };
 }
 
 export type Palette = ReturnType<typeof readPalette>;
-
-export function watchTheme(onChange: () => void): () => void {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  return () => observer.disconnect();
-}
 
 export function roundedRect(width: number, height: number, radius: number): Shape {
   const halfWidth = width / 2;
@@ -148,7 +142,9 @@ export function destroyRenderer(renderer: WebGLRenderer, scene: Object3D): void 
 
     if (object instanceof Mesh || object instanceof Line || object instanceof Points) {
       object.geometry.dispose();
-      const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material];
+      const materials: Material[] = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
       materials.forEach(disposeMaterial);
     }
   });

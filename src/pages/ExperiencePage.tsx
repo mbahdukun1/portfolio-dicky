@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/components/ui/Link';
-import { hasCaseStudy } from '@/data/caseStudies/catalog';
 import { earlierExperiences, experiences, softwareExperiences } from '@/data/experiences';
 import { publishedWork } from '@/data/work';
 import { formatDuration, formatPeriod, monthsBetween } from '@/lib/date';
@@ -21,11 +20,7 @@ function Chapter({ experience, index }: { experience: Experience; index: number 
     .filter((item): item is WorkItem => item !== undefined);
 
   return (
-    <article
-      className={styles.chapter}
-      data-reveal=""
-      style={revealDelay(Math.min(index, 4) * 60)}
-    >
+    <article className={styles.chapter} data-reveal="" style={revealDelay(Math.min(index, 4) * 60)}>
       <div className={styles.rail} aria-hidden="true">
         <span className={isCurrent ? styles.dotCurrent : styles.dot} />
         <span className={styles.line} />
@@ -71,10 +66,7 @@ function Chapter({ experience, index }: { experience: Experience; index: number 
             <ul className={styles.projectList}>
               {projects.map((project) => (
                 <li key={project.id}>
-                  <Link
-                    to={hasCaseStudy(project.id) ? `/projects/${project.id}` : '/projects'}
-                    className={styles.projectLink}
-                  >
+                  <Link to={`/projects/${project.id}`} className={styles.projectLink}>
                     {project.title}
                     <Icon name="arrow-up-right" size={13} />
                   </Link>
@@ -112,14 +104,11 @@ export function ExperiencePage() {
     (months, item) => months + monthsBetween(item.start, item.end),
     0,
   );
-  const earliestYear = Math.min(
-    ...experiences.map((item) => Number(item.start.slice(0, 4))),
-  );
+  const earliestYear = Math.min(...experiences.map((item) => Number(item.start.slice(0, 4))));
 
   return (
     <>
       <PageIntro
-        eyebrow="The journey"
         title="From the workshop floor to system architecture"
         lede="It did not start with code. This is the long version: every role in order, and why each one led to the next."
         meta={[
@@ -140,14 +129,10 @@ export function ExperiencePage() {
           {earlierExperiences.length > 0 ? (
             <div className={styles.before} data-reveal="">
               <header className={styles.beforeHead}>
-                <p className={styles.beforeEyebrow}>
-                  <span className={styles.beforeRule} aria-hidden="true" />
-                  Before software
-                </p>
                 <h2 className={styles.beforeTitle}>Where the habits came from</h2>
                 <p className={styles.beforeLede}>
-                  The roles that came before the first line of production code — and the
-                  parts of them that stayed.
+                  The roles that came before the first line of production code — and the parts of
+                  them that stayed.
                 </p>
               </header>
 

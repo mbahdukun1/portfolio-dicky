@@ -24,7 +24,6 @@ import {
   readPalette,
   roundedRect,
   runWhileVisible,
-  watchTheme,
 } from '@/lib/scene';
 
 import styles from './SceneCanvas.module.css';
@@ -99,7 +98,11 @@ export function PhoneScene({ sources, index }: PhoneSceneProps) {
     });
     bodyGeometry.center();
 
-    const bodyMaterial = new MeshStandardMaterial({ color: 0x15181d, metalness: 0.6, roughness: 0.32 });
+    const bodyMaterial = new MeshStandardMaterial({
+      color: 0x15181d,
+      metalness: 0.6,
+      roughness: 0.32,
+    });
     phone.add(new Mesh(bodyGeometry, bodyMaterial));
 
     const face = BODY_DEPTH / 2 + BEVEL;
@@ -289,10 +292,6 @@ export function PhoneScene({ sources, index }: PhoneSceneProps) {
     };
 
     const sizing = new ResizeObserver(resize);
-    const stopTheme = watchTheme(() => {
-      applyPalette();
-      render();
-    });
 
     resize();
     const stopLoop = runWhileVisible(root, renderer, tick);
@@ -305,7 +304,6 @@ export function PhoneScene({ sources, index }: PhoneSceneProps) {
     return () => {
       disposed = true;
       stopLoop();
-      stopTheme();
       sizing.disconnect();
       root.removeEventListener('pointerdown', handleDown);
       root.removeEventListener('pointermove', handleMove);

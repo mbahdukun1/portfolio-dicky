@@ -31,7 +31,6 @@ import {
   dotTexture,
   readPalette,
   runWhileVisible,
-  watchTheme,
   type Palette,
 } from '@/lib/scene';
 
@@ -73,7 +72,12 @@ function createTag(): Tag {
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
 
-  const material = new SpriteMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false });
+  const material = new SpriteMaterial({
+    map: texture,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
   const sprite = new Sprite(material);
   sprite.scale.set(2.3, 2.3 * (TAG_HEIGHT / TAG_WIDTH), 1);
   sprite.renderOrder = 10;
@@ -255,7 +259,9 @@ export function IntegrationScene({ map, focus, onFocus }: IntegrationSceneProps)
       const height = Math.max(root.clientHeight, 1);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.copy(CAMERA_DIRECTION).multiplyScalar(CAMERA_DISTANCE / Math.min(camera.aspect, 1));
+      camera.position
+        .copy(CAMERA_DIRECTION)
+        .multiplyScalar(CAMERA_DISTANCE / Math.min(camera.aspect, 1));
       camera.lookAt(0, 0.2, 0);
       camera.updateProjectionMatrix();
       render();
@@ -337,11 +343,6 @@ export function IntegrationScene({ map, focus, onFocus }: IntegrationSceneProps)
     };
 
     const sizing = new ResizeObserver(resize);
-    const stopTheme = watchTheme(() => {
-      palette = readPalette();
-      paint();
-      render();
-    });
 
     resize();
     const stopLoop = runWhileVisible(root, renderer, tick);
@@ -358,7 +359,6 @@ export function IntegrationScene({ map, focus, onFocus }: IntegrationSceneProps)
     return () => {
       disposed = true;
       stopLoop();
-      stopTheme();
       sizing.disconnect();
       root.removeEventListener('pointermove', handleMove);
       root.removeEventListener('pointerleave', handleLeave);

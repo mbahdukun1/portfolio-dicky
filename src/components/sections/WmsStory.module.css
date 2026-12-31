@@ -1,0 +1,113 @@
+.sync {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+  padding: clamp(28px, 4.5vw, 60px);
+  border-radius: 28px;
+  background-color: var(--surface);
+}
+.sync h3 {
+  font-size: clamp(1.6rem, 2.9vw, 2.5rem);
+  line-height: 1.1;
+}
+.sync p {
+  max-width: 44ch;
+  margin-top: 14px;
+  font-size: 1.1875rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+.node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background-color: var(--surface-raised);
+}
+.node b {
+  font-size: 1.1875rem;
+}
+.node span {
+  font-size: 0.875rem;
+  text-align: right;
+  color: var(--text-secondary);
+}
+.wire {
+  position: relative;
+  height: 54px;
+}
+.wire::before,
+.wire::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 14px);
+  width: 1px;
+  background-color: #48484b;
+}
+.wire::after {
+  left: calc(50% + 14px);
+}
+.wire i {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 18px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #fff;
+  animation: down 2.4s linear infinite;
+}
+.wire i + i {
+  left: calc(50% + 10px);
+  background-color: #8fb0ff;
+  animation-name: up;
+  animation-delay: 1.2s;
+}
+@keyframes down {
+  0% {
+    top: -9px;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 54px;
+    opacity: 0;
+  }
+}
+@keyframes up {
+  0% {
+    top: 54px;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: -9px;
+    opacity: 0;
+  }
+}
+@media (max-width: 860px) {
+  .sync {
+    grid-template-columns: 1fr;
+  }
+  .node {
+    padding: 16px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire i {
+    top: 22px;
+    animation: none;
+  }
+}

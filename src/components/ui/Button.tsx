@@ -7,16 +7,17 @@ import styles from './Button.module.css';
 
 interface ButtonProps {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'link';
   size?: 'md' | 'sm';
   className?: string;
-  /** Internal route handled by the client router, e.g. '/projects' or '/#work'. */
   to?: string;
   href?: string;
   external?: boolean;
   download?: boolean;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   ariaLabel?: string;
+  pressed?: boolean;
+  disabled?: boolean;
   leading?: ReactNode;
   trailing?: ReactNode;
 }
@@ -32,6 +33,8 @@ export function Button({
   download = false,
   onClick,
   ariaLabel,
+  pressed,
+  disabled,
   leading,
   trailing,
 }: ButtonProps) {
@@ -68,7 +71,14 @@ export function Button({
   }
 
   return (
-    <button className={classes} type="button" onClick={onClick} aria-label={ariaLabel}>
+    <button
+      className={classes}
+      type="button"
+      onClick={onClick}
+      aria-label={ariaLabel}
+      aria-pressed={pressed}
+      disabled={disabled}
+    >
       {content}
     </button>
   );

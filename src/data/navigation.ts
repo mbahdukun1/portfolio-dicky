@@ -1,20 +1,14 @@
 import type { NavItem, SectionId } from '@/types/portfolio';
 
 export const navigation: NavItem[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
+  { id: 'cases', label: 'Case studies' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
-  { id: 'colophon', label: 'Colophon' },
+  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ];
-
-export function nextSection(id: string): NavItem | undefined {
-  const index = navigation.findIndex((item) => item.id === id);
-  return index === -1 ? undefined : navigation[index + 1];
-}
 
 export interface PageLink {
   to: string;
@@ -22,7 +16,6 @@ export interface PageLink {
   description: string;
 }
 
-/** Standalone pages that continue a home section. */
 export const pageLinks: PageLink[] = [
   {
     to: '/projects',
@@ -41,9 +34,8 @@ export const pageLinks: PageLink[] = [
   },
 ];
 
-/** Which home section a standalone page belongs to, for nav highlighting. */
 export const PAGE_FOR_SECTION: Record<string, SectionId> = {
-  '/projects': 'work',
+  '/projects': 'projects',
   '/experience': 'experience',
-  '/services': 'contact',
+  '/services': 'services',
 };
