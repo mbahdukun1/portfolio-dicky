@@ -6,7 +6,11 @@ import { eInvoiceCase } from './eInvoice';
 import { juliCakeCase } from './juliCake';
 import { mamapaCase } from './mamapa';
 import { ondaGtCase } from './ondaGt';
+import { purchaseRequestCase } from './purchaseRequest';
 import { sapDjpCase } from './sapDjp';
+import { stockSyncCase } from './stockSync';
+import { tanahPenidaCase } from './tanahPenida';
+import { uktPaymentCase } from './uktPayment';
 import { wmsCase } from './wms';
 import { wmsMobileCase } from './wmsMobile';
 import { workOrderCase } from './workOrder';
@@ -19,7 +23,11 @@ export const caseStudies: CaseStudy[] = [
   eInvoiceCase,
   barcodeSystemCase,
   sapDjpCase,
+  tanahPenidaCase,
   juliCakeCase,
+  uktPaymentCase,
+  purchaseRequestCase,
+  stockSyncCase,
   mamapaCase,
   anniversaryCase,
 ];

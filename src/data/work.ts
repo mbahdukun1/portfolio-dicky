@@ -76,6 +76,75 @@ const entries: WorkItem[] = [
     images: ['/projects/wo/login.webp', '/projects/wo/dashboard-running.webp'],
   },
   {
+    id: 'tanah-penida',
+    title: 'Tanah Penida - Bungalow & Tour Website',
+    context: 'Freelance',
+    period: '2026',
+    description:
+      'A new website for a small business on Nusa Penida that rents bungalows, runs island tours, sells fast boat tickets, and helps with taxes. The old site had an expired certificate and browsers warned people away from it. The owner wanted something rich enough to sell a holiday but with nothing on it that could be hacked, so it is built as static files: no login, no database, no forms. Rooms go to the existing booking engine, and everything else opens a WhatsApp chat with the right questions already written.',
+    contributions: [
+      'Designed and built five pages in Astro: home, bungalows, tours, tax services, and land listings.',
+      'Turned a long price list into one question, "How many of you?", that updates all four tour packages, with separate Indonesian and international prices.',
+      'Wrote WhatsApp links that carry the chosen tour and group size, so an enquiry arrives almost complete.',
+      'Built the photo gallery, full-size viewer, and a five-scene video player with a soft crossfade, all respecting reduced motion.',
+      'Launched it on the existing domain: old files kept as a backup, https on every address, redirects from the old pages, and strict security headers.',
+    ],
+    stack: ['Astro', 'TypeScript', 'CSS Animation', 'Web App', 'Responsive', 'WhatsApp'],
+    images: ['/projects/tanah-penida/home.webp', '/projects/tanah-penida/tour-price.webp'],
+    href: 'https://tanahpenida.com',
+  },
+  {
+    id: 'ukt-payment',
+    title: 'UKT Payment - Tuition Billing Platform',
+    context: 'Take-home project',
+    period: '2026',
+    description:
+      'Tuition billing for many campuses in one database. Finance issues an invoice, the payment gateway reports back through a signed webhook, and the student sees the result. A wrong status can keep a student out of a semester, so most of the work is in the awkward cases: the same notification sent twice, an expiry that arrives after the payment, a wrong amount, or a message signed by the wrong campus. A mock gateway comes with it to trigger each of those on purpose.',
+    contributions: [
+      'Built the NestJS API, the React web app, and a mock payment gateway in one repository.',
+      'Verified each webhook with an HMAC signature over the raw body, using a separate secret per campus.',
+      'Made notifications safe to repeat with a row lock and a unique event id, tested with five identical requests at once.',
+      'Kept campuses apart in the session, in every query, and in the database with composite foreign keys.',
+      'Logged every notification before processing it, including broken and rejected ones.',
+    ],
+    stack: ['React', 'TypeScript', 'NestJS', 'Prisma ORM', 'PostgreSQL', 'Payment Gateway', 'Docker', 'Web App'],
+    images: ['/projects/ukt-payment/invoices.webp', '/projects/ukt-payment/webhook-logs.webp'],
+  },
+  {
+    id: 'purchase-request',
+    title: 'Purchase Request - Approval Workflow App',
+    context: 'Take-home project',
+    period: '2026',
+    description:
+      'Employees list what they need to buy, a manager approves or rejects it, and every step stays on the record. The interesting part is what happens at the edges: two managers deciding at the same moment, a request edited while someone is reading it, or a decision whose history fails to save. Each of those has a defined answer, enforced by the server and again by the database.',
+    contributions: [
+      'Built the workflow from draft to a final decision, with rules for who may do what kept in one policy file.',
+      'Used a version check so that of two simultaneous decisions only one goes through, and nobody approves a version they have not read.',
+      'Saved each status change and its history entry in one transaction, tested by making the history insert fail.',
+      'Recalculated every total on the server and backed the key rules with database constraints.',
+      'Packaged the app, API, and database to start with one Docker command.',
+    ],
+    stack: ['React', 'TypeScript', 'NestJS', 'Prisma ORM', 'PostgreSQL', 'Workflow', 'Role-based access', 'Docker', 'Web App'],
+    images: ['/projects/purchase-request/request-list.webp', '/projects/purchase-request/manager-decision.webp'],
+  },
+  {
+    id: 'stock-sync',
+    title: 'Stock Sync - Branch Stock Service',
+    context: 'Take-home project',
+    period: '2026',
+    description:
+      'A backend service that keeps the stock of every branch correct when sales arrive late, twice, or all at once. Shop tills keep selling while offline and send their backlog when the connection returns, so the service has to accept repeats without counting them again and refuse a sale that would take stock below zero. The ERP and the warehouse system then read stock from one place.',
+    contributions: [
+      'Built the service in TypeScript with Fastify, Prisma, and PostgreSQL.',
+      'Made every sale safe to resend through a unique transaction id, with the first result returned on a repeat.',
+      'Prevented overselling with ordered row locks, tested with five parallel sales against limited stock.',
+      'Recorded each stock change with its old and new value in the same transaction.',
+      'Added metrics, logs, a Grafana dashboard, three alerts, and a pipeline that tests and scans every push.',
+    ],
+    stack: ['Node.js', 'Fastify', 'TypeScript', 'Prisma ORM', 'PostgreSQL', 'REST API', 'Docker', 'Grafana'],
+    images: ['/projects/stock-sync/dashboard.webp'],
+  },
+  {
     id: 'tid-sparepart',
     title: 'TID - Sparepart & Fleet Maintenance System',
     context: 'Motor Sights International · KFM-TID',
@@ -183,6 +252,22 @@ const entries: WorkItem[] = [
     ],
     stack: ['Web App', 'CSS Animation', 'Micro-interactions', 'Responsive'],
     images: ['/projects/anniversary/cover.webp', '/projects/anniversary/hero.webp'],
+  },
+  {
+    id: 'tennis-cam',
+    title: 'TennisCam - Motion-Triggered Camera App',
+    context: 'Personal project · Prototype',
+    period: '2026',
+    description:
+      'An early prototype of a camera app that takes the photo for you. Put the phone beside the court, and it watches the picture for a burst of movement, then keeps the half second before and after it, because by the time anyone presses a shutter the swing is over. It is still an experiment, not a released app.',
+    contributions: [
+      'Wrote the motion check that compares a small grid of brightness values between camera frames, with adjustable sensitivity.',
+      'Kept a short rolling buffer of frames, so the moment before the trigger is saved too.',
+      'Set a fast shutter where the phone allows it, and a fallback where it does not.',
+      'Picked an even spread of photos from each swing and saved them to their own album.',
+    ],
+    stack: ['React Native', 'TypeScript', 'Mobile', 'Camera'],
+    images: ['/projects/tennis-cam/cover.webp'],
   },
   {
     id: 'travelaku',

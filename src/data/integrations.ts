@@ -65,6 +65,27 @@ export const integrations: Record<string, IntegrationMap | undefined> = {
       },
     ],
   },
+  'ukt-payment': {
+    core: 'Billing API',
+    coreDetail: 'Signature, duplicate, then status',
+    nodes: [
+      { id: 'gateway', label: 'Payment gateway', detail: 'Signed webhooks', direction: 'in' },
+      { id: 'finance', label: 'Finance admin', detail: 'Invoices for one campus', direction: 'both' },
+      { id: 'student', label: 'Student', detail: 'Own status and history', direction: 'out' },
+      { id: 'postgres', label: 'PostgreSQL', detail: 'Row lock per invoice', direction: 'both' },
+    ],
+  },
+  'stock-sync': {
+    core: 'Stock Sync API',
+    coreDetail: 'The only writer of stock',
+    nodes: [
+      { id: 'pos', label: 'Branch tills', detail: 'Sales, including offline backlog', direction: 'in' },
+      { id: 'erp', label: 'ERP', detail: 'Reads stock balances', direction: 'out' },
+      { id: 'wms', label: 'Warehouse system', detail: 'Reads stock balances', direction: 'out' },
+      { id: 'postgres', label: 'PostgreSQL', detail: 'Balances and audit log', direction: 'both' },
+      { id: 'monitoring', label: 'Prometheus · Loki', detail: 'Metrics and logs', direction: 'out' },
+    ],
+  },
   'e-invoice': {
     core: 'Invoice services',
     coreDetail: 'Microservices, one shared record',

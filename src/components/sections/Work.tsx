@@ -16,7 +16,7 @@ export function Work() {
       eyebrow="Selected work"
       title="Systems I have designed, built, and shipped"
       pattern="stripes"
-      description="The three most recent — a warehouse platform, the handheld app that works its floor, and the workshop app behind its fleet. Each one has a case study behind it."
+      description="Three that work together — a warehouse platform, the handheld app that works its floor, and the workshop app behind its fleet. Each one has a case study behind it."
       tone="sunken"
     >
       {featuredWork ? (
